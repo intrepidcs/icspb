@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+import "settings/device/v1/flags.proto";
+import "settings/device/v1/network_enables.proto";
+
+message DeviceSettings {
+    DeviceSettingsFlags flags = 1;
+    DeviceSettingsNetworkEnables network_enables = 2;
+    DeviceSettingsNetworkEnables termination_enables = 3;
+}

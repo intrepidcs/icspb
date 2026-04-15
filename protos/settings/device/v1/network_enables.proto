@@ -1,0 +1,171 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsNetworkEnables {
+    DeviceSettingsNetworkEnablesSWCAN swcan = 1;
+    DeviceSettingsNetworkEnablesDWCAN dwcan = 2;
+    DeviceSettingsNetworkEnablesLSFTCAN lsftcan = 3;
+    DeviceSettingsNetworkEnablesLIN lin = 4;
+    DeviceSettingsNetworkEnablesKLine kline = 5;
+    DeviceSettingsNetworkEnablesUART uart = 6;
+    DeviceSettingsNetworkEnablesMOST most = 7;
+    DeviceSettingsNetworkEnablesFlexRay flexray = 8;
+    DeviceSettingsNetworkEnablesEthernet ethernet = 9;
+    DeviceSettingsNetworkEnablesOpEthernet op_ethernet = 10;
+    DeviceSettingsNetworkEnablesI2C i2c = 11;
+    DeviceSettingsNetworkEnablesA2B a2b = 12;
+    DeviceSettingsNetworkEnablesWBMS wbms = 13;
+    DeviceSettingsNetworkEnablesMDIO mdio = 14;
+    DeviceSettingsNetworkEnablesSPI spi = 15;
+    DeviceSettingsNetworkEnablesMisc misc = 16;
+}
+
+message DeviceSettingsNetworkEnablesSWCAN {
+    bool SWCAN_1 = 1;
+    bool SWCAN_2 = 2;
+}
+
+message DeviceSettingsNetworkEnablesDWCAN {
+    bool DWCAN_01 = 1;
+    bool DWCAN_02 = 2;
+    bool DWCAN_03 = 3;
+    bool DWCAN_04 = 4;
+    bool DWCAN_05 = 5;
+    bool DWCAN_06 = 6;
+    bool DWCAN_07 = 7;
+    bool DWCAN_08 = 8;
+    bool DWCAN_09 = 9;
+    bool DWCAN_10 = 10;
+    bool DWCAN_11 = 11;
+    bool DWCAN_12 = 12;
+    bool DWCAN_13 = 13;
+    bool DWCAN_14 = 14;
+    bool DWCAN_15 = 15;
+    bool DWCAN_16 = 16;
+}
+
+message DeviceSettingsNetworkEnablesLSFTCAN {
+    bool LSFTCAN_1 = 1;
+    bool LSFTCAN_2 = 2;
+}
+
+message DeviceSettingsNetworkEnablesLIN {
+    bool LIN_1 = 1;
+    bool LIN_2 = 2;
+    bool LIN_3 = 3;
+    bool LIN_4 = 4;
+    bool LIN_5 = 5;
+    bool LIN_6 = 6;
+    bool LIN_7 = 7;
+    bool LIN_8 = 8;
+    bool LIN_9 = 9;
+    bool LIN_10 = 10;
+    bool LIN_11 = 11;
+    bool LIN_12 = 12;
+    bool LIN_13 = 13;
+    bool LIN_14 = 14;
+    bool LIN_15 = 15;
+    bool LIN_16 = 16;
+}
+
+message DeviceSettingsNetworkEnablesKLine {
+    bool KLINE_1 = 1;
+    bool KLINE_2 = 2;
+    bool KLINE_3 = 3;
+    bool KLINE_4 = 4;
+}
+
+message DeviceSettingsNetworkEnablesUART {
+    bool UART_1 = 1;
+    bool UART_2 = 2;
+}
+
+message DeviceSettingsNetworkEnablesMOST {
+    bool MOST25 = 1;
+    bool MOST50 = 2;
+}
+
+message DeviceSettingsNetworkEnablesFlexRay {
+    bool FLEXRAY_1A = 1;
+    bool FLEXRAY_1B = 2;
+    bool FLEXRAY_2A = 3;
+    bool FLEXRAY_2B = 4;
+    bool FLEXRAY_1 = 5;
+    bool FLEXRAY_2 = 6;
+}
+
+message DeviceSettingsNetworkEnablesEthernet {
+    bool ETHERNET_DAQ = 1;
+    bool ETHERNET_1 = 2;
+    bool ETHERNET_2 = 3;
+    bool ETHERNET_3 = 4;
+}
+
+message DeviceSettingsNetworkEnablesOpEthernet {
+    bool OP_ETH_1 = 5;
+    bool OP_ETH_2 = 6;
+    bool OP_ETH_3 = 7;
+    bool OP_ETH_4 = 8;
+    bool OP_ETH_5 = 9;
+    bool OP_ETH_6 = 10;
+    bool OP_ETH_7 = 11;
+    bool OP_ETH_8 = 12;
+    bool OP_ETH_9 = 13;
+    bool OP_ETH_10 = 14;
+    bool OP_ETH_11 = 15;
+    bool OP_ETH_12 = 16;
+    bool OP_ETH_13 = 17;
+    bool OP_ETH_14 = 18;
+    bool OP_ETH_15 = 19;
+    bool OP_ETH_16 = 20;
+}
+
+message DeviceSettingsNetworkEnablesI2C {
+    bool I2C_1 = 1;
+    bool I2C_2 = 2;
+    bool I2C_3 = 3;
+    bool I2C_4 = 4;
+}
+
+message DeviceSettingsNetworkEnablesA2B {
+    bool A2B_1 = 1;
+    bool A2B_2 = 2;
+}
+
+message DeviceSettingsNetworkEnablesWBMS {
+    bool WBMS_1 = 1;
+    bool WBMS_2 = 2;
+}
+
+message DeviceSettingsNetworkEnablesMDIO {
+    bool MDIO_1 = 1;
+    bool MDIO_2 = 2;
+    bool MDIO_3 = 3;
+    bool MDIO_4 = 4;
+    bool MDIO_5 = 5;
+    bool MDIO_6 = 6;
+    bool MDIO_7 = 7;
+    bool MDIO_8 = 8;
+}
+
+message DeviceSettingsNetworkEnablesSPI {
+    bool SPI_1 = 1;
+    bool SPI_2 = 2;
+    bool SPI_3 = 3;
+    bool SPI_4 = 4;
+    bool SPI_5 = 5;
+    bool SPI_6 = 6;
+    bool SPI_7 = 7;
+    bool SPI_8 = 8;
+}
+
+message DeviceSettingsNetworkEnablesMisc {
+    bool VIRTUAL = 1;
+    bool GMCGI = 2;
+    bool J1850 = 3;
+    bool J1708 = 4;
+    bool FORWARDED_MESSAGE = 5;
+    bool TCP_VIRTUAL = 6;
+    bool UDP_VIRTUAL = 7;
+}
