@@ -1,0 +1,171 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+import "settings/common/v1/types.proto";
+
+message DeviceSettingsEthernet {
+    Flags flags = 1;
+    Speed speed = 2;
+    Mode mode = 3;
+    Duplex duplex = 4;
+    bool auto_negotiation = 5;
+    SystemSpeed system_speed = 6;
+    IPSettings ip = 7;
+    oneof ae {
+        OpEthernet op = 8;
+        T1SSettings t1s = 9;
+        T1LSettings t1l = 10;
+    }
+    TapSettings tap = 11;
+    MACSpoofingSettings mac_spoofing = 12;
+    MiscSettings misc = 13;
+}
+
+message Flags {
+    bool enable_ics_device_hosting = 1;
+    bool config_not_allowed = 2;
+    bool macsec_enabled = 3;
+    bool enable_preemption = 4;
+    bool enable_report_link_quality = 5;
+    bool com_in_use = 6;
+}
+
+enum Speed {
+	ETH_SPEED_10 = 0;
+	ETH_SPEED_100 = 1;
+	ETH_SPEED_1000 = 2;
+	ETH_SPEED_2500 = 3;
+	ETH_SPEED_5000 = 4;
+	ETH_SPEED_10000 = 5;
+}
+
+enum Mode {
+	ETH_MODE_NONE = 0;
+	ETH_MODE_MASTER = 1;
+	ETH_MODE_SLAVE = 2;
+	ETH_MODE_AUTO = 3;
+}
+
+enum Duplex {
+	ETH_HALF_DUPLEX = 0;
+	ETH_FULL_DUPLEX = 1;
+}
+
+enum SystemSpeed {
+	ETH_SYS_SPEED_AUTO = 0;
+	ETH_SYS_SPEED_2500_BASEX = 1;
+	ETH_SYS_SPEED_2P5G_BASEX = 2;
+	ETH_SYS_SPEED_5000_BASER = 3;
+	ETH_SYS_SPEED_5G_BASER = 4;
+	ETH_SYS_SPEED_10G_BASER = 5;
+	ETH_SYS_SPEED_5G_USXGMII = 6;
+	ETH_SYS_SPEED_10G_USXGMII = 7;
+	ETH_SYS_SPEED_1000_BASEX = 8;
+	ETH_SYS_SPEED_1G_SGMII = 9;
+	ETH_SYS_SPEED_2P5G_USXGMII = 10;
+	ETH_SYS_SPEED_2P5G_OCSGMII = 11;
+}
+
+// IP settings
+message IPSettings {
+    IPFlags flags = 4;
+	uint32 ip_addr = 1;
+	uint32 netmask = 2;
+	uint32 gateway = 3;
+}
+
+message IPFlags {
+    bool enable_tcp_ip = 1;
+    bool enable_rtsp_server = 2;
+    bool ip_config_not_allowed = 3;
+    bool enable_static_port_for_tcp_comm = 4;
+}
+
+// Automotive Ethernet settings
+message OpEthernet {
+    OpEthernetMode mode = 1;
+    OpEthernetPolarity polarity = 2;
+}
+
+enum OpEthernetMode {
+	ETH_OPMODE_NONE = 0;
+	ETH_OPMODE_IEEE = 1;
+	ETH_OPMODE_LEGACY = 2;
+}
+
+enum OpEthernetPolarity {
+	ETH_POLARITY_NORMAL = 0;
+	ETH_POLARITY_REVERSED = 1;
+}
+
+// MAC spoofing settings
+message MACSpoofingSettings {
+    bool mac_spoofing_en = 3;
+    common.v1.MacAddr mac_addr_original = 1;
+    common.v1.MacAddr mac_addr_target = 2;
+    MACSpoofingMode mac_spoofing_isDstOrSrc = 4;
+}
+
+enum MACSpoofingMode {
+	MAC_SPOOF_DST_ADDR = 0;
+	MAC_SPOOF_SRC_ADDR = 1;
+};
+
+// TAP settings
+message TapSettings {
+    TapFlags flags = 1;
+    uint16 pair = 2;
+}
+
+message TapFlags {
+    bool enable_switch = 1;
+    bool enable_ptp = 2;
+    bool enable_tx_receipt = 3;
+    bool enable_tap_to_vspy = 4;
+    bool enable_cut_through = 5;
+    bool store_and_forward = 6;
+    bool disable_tap_frames_to_host = 7;
+    bool show_tx_receipt = 8;
+    bool forward_TC10_events = 9;
+}
+
+// T1S settings
+message T1SSettings {
+	T1SFlags flags = 1;
+	uint8 max_burst_count = 2;
+	uint8 burst_timer = 3;
+	uint8 max_num_nodes = 4;
+	uint8 local_id = 5;
+	uint8 to_timer = 6;
+	uint8 local_id_alternate = 7;
+    uint8 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
+	bytes multi_id = 9;
+}
+
+message T1SFlags {
+    bool enable_plca = 1;
+    bool termination = 2;
+    bool bus_decoding_beacons = 3;
+    bool bus_decoding_all = 4;
+    bool enable_plca_col_det = 5;
+    bool enable_csma_fallback = 6;
+    bool disable_decoding = 7;
+}
+
+// T1L settings
+message T1LSettings {
+    uint8 tx_mode = 1;
+}
+
+// Ethernet Miscellaneous settings
+message MiscSettings {
+    MiscFlags flags = 1;
+    uint8 compliance_mode = 2;
+}
+
+message MiscFlags {
+    bool enable_compliance_test_mode = 1;
+    bool enable_packet_checker = 2;
+    bool enable_packet_generator = 3;
+}

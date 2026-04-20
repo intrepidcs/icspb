@@ -7,6 +7,7 @@ import "settings/device/v1/network_enables.proto";
 import "settings/device/v1/a2b.proto";
 import "settings/device/v1/can.proto";
 import "settings/device/v1/disk.proto";
+import "settings/device/v1/ethernet.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -19,4 +20,5 @@ message DeviceSettings {
     repeated DeviceSettingsSWCAN swcan = 8;
     repeated DeviceSettingsCAN lsftcan = 9;
     DeviceSettingsDisk disk = 10;
+    repeated DeviceSettingsEthernet ethernet = 11;
 }
