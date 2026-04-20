@@ -5,6 +5,7 @@ package settings.device.v1;
 import "settings/device/v1/flags.proto";
 import "settings/device/v1/network_enables.proto";
 import "settings/device/v1/a2b.proto";
+import "settings/device/v1/can.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -12,4 +13,8 @@ message DeviceSettings {
     DeviceSettingsNetworkEnables termination_enables = 3;
     DeviceSettingsA2B a2b_monitor = 4;
     DeviceSettingsA2B a2b_node = 5;
+    repeated DeviceSettingsCAN can = 6;
+    repeated DeviceSettingsCANFD canfd = 7;
+    repeated DeviceSettingsSWCAN swcan = 8;
+    repeated DeviceSettingsCAN lsftcan = 9;
 }

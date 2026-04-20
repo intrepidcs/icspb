@@ -1,0 +1,4 @@
+settings.device.v1.DeviceSettings.can max_count:32
+settings.device.v1.DeviceSettings.canfd max_count:32
+settings.device.v1.DeviceSettings.swcan max_count:2
+settings.device.v1.DeviceSettings.lsftcan max_count:2
