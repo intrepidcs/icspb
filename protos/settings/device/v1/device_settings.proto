@@ -4,9 +4,12 @@ package settings.device.v1;
 
 import "settings/device/v1/flags.proto";
 import "settings/device/v1/network_enables.proto";
+import "settings/device/v1/a2b.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
     DeviceSettingsNetworkEnables network_enables = 2;
     DeviceSettingsNetworkEnables termination_enables = 3;
+    DeviceSettingsA2B a2b_monitor = 4;
+    DeviceSettingsA2B a2b_node = 5;
 }
