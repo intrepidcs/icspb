@@ -3,21 +3,21 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsDisk {
-	DiskLayout disk_layout = 1;
-	DiskFormat disk_format = 2;
-	uint32_t disk_enables_mask = 3; // mask of enabled disks in this layout
+    DiskLayout disk_layout = 1;
+    DiskFormat disk_format = 2;
+    uint32_t disk_enables_mask = 3; // mask of enabled disks in this layout
 }
 
 enum DiskLayout {
-	DISK_LAYOUT_SPANNED = 0;
-	DISK_LAYOUT_RAID0 = 1;
-	DISK_LAYOUT_RAID1 = 2;
-	DISK_LAYOUT_RAID5 = 3;
-	DISK_LAYOUT_INDIVIDUAL = 4;
+    DISK_LAYOUT_SPANNED = 0;
+    DISK_LAYOUT_RAID0 = 1;
+    DISK_LAYOUT_RAID1 = 2;
+    DISK_LAYOUT_RAID5 = 3;
+    DISK_LAYOUT_INDIVIDUAL = 4;
 }
 
 enum DiskFormat {
-	DISK_FORMAT_UNKNOWN = 0;
-	DISK_FORMAT_FAT32 = 1;
-	DISK_FORMAT_EXFAT = 2;
+    DISK_FORMAT_UNKNOWN = 0;
+    DISK_FORMAT_FAT32 = 1;
+    DISK_FORMAT_EXFAT = 2;
 }

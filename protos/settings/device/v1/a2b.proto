@@ -22,9 +22,9 @@ enum A2BTDMMode {
 }
 
 enum A2BNodeType {
-	A2B_NODE_TYPE_MONITOR = 0;
-	A2B_NODE_TYPE_MASTER = 1;
-	A2B_NODE_TYPE_SLAVE = 2;
+    A2B_NODE_TYPE_MONITOR = 0;
+    A2B_NODE_TYPE_MASTER = 1;
+    A2B_NODE_TYPE_SLAVE = 2;
 }
 
 message A2BFlags {

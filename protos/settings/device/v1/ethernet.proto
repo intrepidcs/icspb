@@ -32,47 +32,47 @@ message Flags {
 }
 
 enum Speed {
-	ETH_SPEED_10 = 0;
-	ETH_SPEED_100 = 1;
-	ETH_SPEED_1000 = 2;
-	ETH_SPEED_2500 = 3;
-	ETH_SPEED_5000 = 4;
-	ETH_SPEED_10000 = 5;
+    ETH_SPEED_10 = 0;
+    ETH_SPEED_100 = 1;
+    ETH_SPEED_1000 = 2;
+    ETH_SPEED_2500 = 3;
+    ETH_SPEED_5000 = 4;
+    ETH_SPEED_10000 = 5;
 }
 
 enum Mode {
-	ETH_MODE_NONE = 0;
-	ETH_MODE_MASTER = 1;
-	ETH_MODE_SLAVE = 2;
-	ETH_MODE_AUTO = 3;
+    ETH_MODE_NONE = 0;
+    ETH_MODE_MASTER = 1;
+    ETH_MODE_SLAVE = 2;
+    ETH_MODE_AUTO = 3;
 }
 
 enum Duplex {
-	ETH_HALF_DUPLEX = 0;
-	ETH_FULL_DUPLEX = 1;
+    ETH_HALF_DUPLEX = 0;
+    ETH_FULL_DUPLEX = 1;
 }
 
 enum SystemSpeed {
-	ETH_SYS_SPEED_AUTO = 0;
-	ETH_SYS_SPEED_2500_BASEX = 1;
-	ETH_SYS_SPEED_2P5G_BASEX = 2;
-	ETH_SYS_SPEED_5000_BASER = 3;
-	ETH_SYS_SPEED_5G_BASER = 4;
-	ETH_SYS_SPEED_10G_BASER = 5;
-	ETH_SYS_SPEED_5G_USXGMII = 6;
-	ETH_SYS_SPEED_10G_USXGMII = 7;
-	ETH_SYS_SPEED_1000_BASEX = 8;
-	ETH_SYS_SPEED_1G_SGMII = 9;
-	ETH_SYS_SPEED_2P5G_USXGMII = 10;
-	ETH_SYS_SPEED_2P5G_OCSGMII = 11;
+    ETH_SYS_SPEED_AUTO = 0;
+    ETH_SYS_SPEED_2500_BASEX = 1;
+    ETH_SYS_SPEED_2P5G_BASEX = 2;
+    ETH_SYS_SPEED_5000_BASER = 3;
+    ETH_SYS_SPEED_5G_BASER = 4;
+    ETH_SYS_SPEED_10G_BASER = 5;
+    ETH_SYS_SPEED_5G_USXGMII = 6;
+    ETH_SYS_SPEED_10G_USXGMII = 7;
+    ETH_SYS_SPEED_1000_BASEX = 8;
+    ETH_SYS_SPEED_1G_SGMII = 9;
+    ETH_SYS_SPEED_2P5G_USXGMII = 10;
+    ETH_SYS_SPEED_2P5G_OCSGMII = 11;
 }
 
 // IP settings
 message IPSettings {
     IPFlags flags = 4;
-	uint32 ip_addr = 1;
-	uint32 netmask = 2;
-	uint32 gateway = 3;
+    uint32 ip_addr = 1;
+    uint32 netmask = 2;
+    uint32 gateway = 3;
 }
 
 message IPFlags {
@@ -89,14 +89,14 @@ message OpEthernet {
 }
 
 enum OpEthernetMode {
-	ETH_OPMODE_NONE = 0;
-	ETH_OPMODE_IEEE = 1;
-	ETH_OPMODE_LEGACY = 2;
+    ETH_OPMODE_NONE = 0;
+    ETH_OPMODE_IEEE = 1;
+    ETH_OPMODE_LEGACY = 2;
 }
 
 enum OpEthernetPolarity {
-	ETH_POLARITY_NORMAL = 0;
-	ETH_POLARITY_REVERSED = 1;
+    ETH_POLARITY_NORMAL = 0;
+    ETH_POLARITY_REVERSED = 1;
 }
 
 // MAC spoofing settings
@@ -108,8 +108,8 @@ message MACSpoofingSettings {
 }
 
 enum MACSpoofingMode {
-	MAC_SPOOF_DST_ADDR = 0;
-	MAC_SPOOF_SRC_ADDR = 1;
+    MAC_SPOOF_DST_ADDR = 0;
+    MAC_SPOOF_SRC_ADDR = 1;
 };
 
 // TAP settings
@@ -132,15 +132,15 @@ message TapFlags {
 
 // T1S settings
 message T1SSettings {
-	T1SFlags flags = 1;
-	uint8 max_burst_count = 2;
-	uint8 burst_timer = 3;
-	uint8 max_num_nodes = 4;
-	uint8 local_id = 5;
-	uint8 to_timer = 6;
-	uint8 local_id_alternate = 7;
+    T1SFlags flags = 1;
+    uint8 max_burst_count = 2;
+    uint8 burst_timer = 3;
+    uint8 max_num_nodes = 4;
+    uint8 local_id = 5;
+    uint8 to_timer = 6;
+    uint8 local_id_alternate = 7;
     uint8 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
-	bytes multi_id = 9;
+    bytes multi_id = 9;
 }
 
 message T1SFlags {
