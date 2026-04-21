@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsLIN {
+	uint32 baudrate = 1;
+	uint16 spbrg = 2;
+	uint8 brgh = 3;
+	uint8 num_bits_delay = 4;
+	LinMasterResistorState master_resistor_state = 5;
+	LinMode mode = 6;
+}
+
+enum LinMasterResistorState {
+	RESISTOR_ON = 0;
+	RESISTOR_OFF = 1;
+}
+
+enum LinMode {
+	SLEEP_MODE = 0;
+	SLOW_MODE = 1;
+	NORMAL_MODE = 2;
+	FAST_MODE = 3;
+}

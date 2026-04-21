@@ -9,6 +9,8 @@ import "settings/device/v1/can.proto";
 import "settings/device/v1/disk.proto";
 import "settings/device/v1/ethernet.proto";
 import "settings/device/v1/fire3linux.proto";
+import "settings/device/v1/iso9141_keyword2000.proto";
+import "settings/device/v1/lin.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -23,4 +25,6 @@ message DeviceSettings {
     DeviceSettingsDisk disk = 10;
     repeated DeviceSettingsEthernet ethernet = 11;
     DeviceSettingsFire3Linux fire3linux = 12;
+    repeated DeviceSettingsISO9141Keyword2000 iso9141_kwp = 13;
+    repeated DeviceSettingsLIN lin = 14;
 }

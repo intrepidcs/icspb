@@ -3,3 +3,5 @@ settings.device.v1.DeviceSettings.canfd max_count:32
 settings.device.v1.DeviceSettings.swcan max_count:2
 settings.device.v1.DeviceSettings.lsftcan max_count:2
 settings.device.v1.DeviceSettings.ethernet max_count:32
+settings.device.v1.DeviceSettings.iso9141_kwp max_count:16
+settings.device.v1.DeviceSettings.lin max_count:16
