@@ -13,6 +13,7 @@ import "settings/device/v1/iso9141_keyword2000.proto";
 import "settings/device/v1/lin.proto";
 import "settings/device/v1/serdes.proto";
 import "settings/device/v1/timesyncics.proto";
+import "settings/device/v1/textapi.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -33,4 +34,5 @@ message DeviceSettings {
     repeated DeviceSettingsSerdesPoc serdespoc = 16;
     repeated DeviceSettingsSerdesGen serdesgen = 17;
     DeviceSettingsTimesyncICSHardware timeSync = 18;
+    repeated DeviceSettingsTextAPI text_api = 19;
 }

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsTextAPI {
+    uint32 tx_id = 1;
+    uint32 rx_id = 2;
+    TextAPIFlags options = 3;
+}
+
+message TextAPIFlags {
+    bool extended = 1;
+}

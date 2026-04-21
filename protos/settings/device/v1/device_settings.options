@@ -8,3 +8,4 @@ settings.device.v1.DeviceSettings.lin max_count:16
 settings.device.v1.DeviceSettings.serdescam max_count:4
 settings.device.v1.DeviceSettings.serdespoc max_count:4
 settings.device.v1.DeviceSettings.serdesgen max_count:4
+settings.device.v1.DeviceSettings.text_api max_count:4
