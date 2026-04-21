@@ -12,6 +12,7 @@ import "settings/device/v1/fire3linux.proto";
 import "settings/device/v1/iso9141_keyword2000.proto";
 import "settings/device/v1/lin.proto";
 import "settings/device/v1/serdes.proto";
+import "settings/device/v1/timesyncics.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -31,4 +32,5 @@ message DeviceSettings {
     repeated DeviceSettingsSerdesCam serdescam = 15;
     repeated DeviceSettingsSerdesPoc serdespoc = 16;
     repeated DeviceSettingsSerdesGen serdesgen = 17;
+    DeviceSettingsTimesyncICSHardware timeSync = 18;
 }
