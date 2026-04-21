@@ -11,6 +11,7 @@ import "settings/device/v1/ethernet.proto";
 import "settings/device/v1/fire3linux.proto";
 import "settings/device/v1/iso9141_keyword2000.proto";
 import "settings/device/v1/lin.proto";
+import "settings/device/v1/serdes.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -27,4 +28,7 @@ message DeviceSettings {
     DeviceSettingsFire3Linux fire3linux = 12;
     repeated DeviceSettingsISO9141Keyword2000 iso9141_kwp = 13;
     repeated DeviceSettingsLIN lin = 14;
+    repeated DeviceSettingsSerdesCam serdescam = 15;
+    repeated DeviceSettingsSerdesPoc serdespoc = 16;
+    repeated DeviceSettingsSerdesGen serdesgen = 17;
 }
