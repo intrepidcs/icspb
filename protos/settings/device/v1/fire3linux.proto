@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsFire3Linux {
+    bool allowBoot = 1;
+    bool useExternalWifiAntenna = 2;
+    LinuxEthConfigPort ethConfigurationPort = 3;
+}
+
+enum LinuxEthConfigPort {
+    LINUX_CONFIG_PORT_NONE = 0;
+    LINUX_CONFIG_PORT_ETH_01 = 1;
+    LINUX_CONFIG_PORT_ETH_02 = 2;
+}
