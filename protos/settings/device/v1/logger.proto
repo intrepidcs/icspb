@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsLogger {
+    LoggerFlags flags = 1;
+    uint8 timeout_seconds = 2;
+}
+
+message LoggerFlags {
+    bool disable_during_extraction = 1;
+}
