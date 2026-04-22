@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsMisc {
+    int32 iso15765_separation_time_offset = 1;
+    uint32 ain_sample_period = 2;
+    uint32 ain_threshold = 3;
+    uint32 can_switch_mode = 4;
+    uint32 digital_io_threshold_ticks = 5;
+    MiscFlexVnetMode flex_mode = 6;
+    uint32 flex_termination = 7;
+    repeated uint32 idle_wakeup_network_enables = 8;
+    repeated uint32 iso_msg_termination = 9;
+    repeated uint32 iso_parity = 10;
+    uint32 misc_io_initial_ddr = 11;
+    uint32 misc_io_initial_latch = 12;
+    uint32 misc_io_on_report_events = 13;
+    uint32 misc_io_report_period = 14;
+    uint32 pc_com_mode = 15;
+    repeated uint32 selectable_network = 16;
+    repeated uint32 slave_vnet = 17;
+    repeated uint32 wil1_nwk_metadata_buff_count = 18;
+    uint32 ecu_id = 19;
+    MiscNetworkTimeSync network_time_sync = 20;
+    uint32 pwr_man_timeout = 21;
+}
+
+enum MiscFlexVnetMode {
+    FLEX_VNET_MODE_DISABLED = 0;
+    FLEX_VNET_MODE_OONE_SINGLE = 1;
+    FLEX_VNET_MODE_ONE_DUAL = 2;
+    FLEX_VNET_MODE_TWO_SINGLE = 3;
+    FLEX_VNET_MODE_COLD_START = 4;
+}
+
+enum MiscNetworkTimeSync {
+    NETWORK_TIMESYNC_OFF = 0;
+    NETWORK_TIMESYNC_AUTO = 1;
+    NETWORK_TIMESYNC_NTP_ONLY = 2;
+    NETWORK_TIMESYNC_GPS_ONLY = 3;
+}

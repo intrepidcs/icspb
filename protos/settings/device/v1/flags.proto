@@ -21,4 +21,5 @@ message DeviceSettingsFlags {
     bool network_enabled_on_boot = 16;
     bool perf_en = 17;
     bool pwr_man_enable = 18;
+    bool digital_io_threshold_enable = 19;
 }

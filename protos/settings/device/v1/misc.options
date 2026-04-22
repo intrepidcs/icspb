@@ -1,0 +1,6 @@
+settings.device.v1.DeviceSettingsMisc.idle_wakeup_network_enables max_count:3
+settings.device.v1.DeviceSettingsMisc.iso_msg_termination max_count:16
+settings.device.v1.DeviceSettingsMisc.iso_parity max_count:16
+settings.device.v1.DeviceSettingsMisc.selectable_network max_count:2
+settings.device.v1.DeviceSettingsMisc.slave_vnet max_count:2
+settings.device.v1.DeviceSettingsMisc.wil1_nwk_metadata_buff_count max_count:2
