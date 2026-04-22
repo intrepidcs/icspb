@@ -17,6 +17,7 @@ import "settings/device/v1/textapi.proto";
 import "settings/device/v1/logger.proto";
 import "settings/device/v1/gptp.proto";
 import "settings/device/v1/rad_reporting.proto";
+import "settings/device/v1/cmp.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -42,4 +43,6 @@ message DeviceSettings {
     DeviceSettingsLogger logger = 21;
     DeviceSettingsGPTP gptp = 22;
     DeviceSettingsRadReporting rad_reporting = 23;
+    repeated DeviceSettingsCMPStream cmp_stream = 24;
+    DeviceSettingsCMPGlobal cmp_global = 25;
 }

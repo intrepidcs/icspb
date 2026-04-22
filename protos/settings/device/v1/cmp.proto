@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+import "settings/common/v1/types.proto";
+import "settings/device/v1/network_enables.proto";
+
+message DeviceSettingsCMPStream {
+    CMPStreamFlags flags = 1;
+    uint8 eth_module_1 = 2;
+    uint8 eth_module_2 = 3;
+	uint8 stream_id = 4;
+	common.v1.MacAddr dst_mac = 5;
+	DeviceSettingsNetworkEnables network_enables = 6;
+}
+
+message CMPStreamFlags {
+    uint8 stream_enabled = 1;
+    uint8 control_enabled = 2;
+    uint8 spare = 3;
+}
+
+message DeviceSettingsCMPGlobal{
+    CMPGlobalFlags flags = 1;
+    uint8 sparebits = 2;
+    uint16 cmp_device_id = 3;
+}
+
+message CMPGlobalFlags {
+    uint8 cmp_enabled = 1;
+    uint8 spare = 2;
+}
