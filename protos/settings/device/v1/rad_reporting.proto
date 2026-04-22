@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsRadReporting {
+    RadReportingFlags flags = 1;
+    uint16 temp_interval_ms = 2;
+    uint16 gps_interval_ms = 3;
+    uint16 serdes_interval_ms = 4;
+    uint16 io_interval_ms = 5;
+    uint16 fan_speed_interval_ms = 6;
+}
+
+message RadReportingFlags {
+    bool RAD_REPORTING_SETTINGS_FLAG_TEMP_ENABLE = 1;
+    bool RAD_REPORTING_SETTINGS_FLAG_MIC2_GPS_ENABLE = 2; // USB port 1
+    bool RAD_REPORTING_SETTINGS_FLAG_INT_GPS_ENABLE = 3;
+    bool RAD_REPORTING_SETTINGS_FLAG_MIC2_GPS_ENABLE2 = 4; // USB port 2
+    bool RAD_REPORTING_SETTINGS_FLAG_MISC1_DIN = 5;
+    bool RAD_REPORTING_SETTINGS_FLAG_MISC2_DIN = 6;
+    bool RAD_REPORTING_SETTINGS_FLAG_MISC1_PWMIN = 7;
+    bool RAD_REPORTING_SETTINGS_FLAG_MISC2_PWMIN = 8;
+    bool RAD_REPORTING_SETTINGS_FLAG_AIN1 = 9;
+    bool RAD_REPORTING_SETTINGS_FLAG_SERDES_ENABLE = 10;
+    bool RAD_REPORTING_SETTINGS_FLAG_FAN_SPEED_ENABLE = 11;
+    bool RAD_REPORTING_SETTINGS_FLAG_REPORT_ORIENTATION_ENABLE = 12;
+}
+

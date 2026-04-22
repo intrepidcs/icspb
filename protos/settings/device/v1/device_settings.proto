@@ -16,6 +16,7 @@ import "settings/device/v1/timesyncics.proto";
 import "settings/device/v1/textapi.proto";
 import "settings/device/v1/logger.proto";
 import "settings/device/v1/gptp.proto";
+import "settings/device/v1/rad_reporting.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -39,4 +40,5 @@ message DeviceSettings {
     repeated DeviceSettingsTextAPI text_api = 19;
     DeviceSettingsLogger logger = 20;
     DeviceSettingsGPTP gptp = 21;
+    DeviceSettingsRadReporting rad_reporting = 22;
 }
