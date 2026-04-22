@@ -19,6 +19,7 @@ import "settings/device/v1/gptp.proto";
 import "settings/device/v1/rad_reporting.proto";
 import "settings/device/v1/cmp.proto";
 import "settings/device/v1/msa_overrides.proto";
+import "settings/device/v1/switch.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -47,4 +48,5 @@ message DeviceSettings {
     repeated DeviceSettingsCMPStream cmp_stream = 24;
     DeviceSettingsCMPGlobal cmp_global = 25;
     DeviceSettingsMSAOverride msa_override = 26;
+    DeviceSettingsSwitch switch_settings = 27;
 }
