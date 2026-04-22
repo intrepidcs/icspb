@@ -15,6 +15,7 @@ import "settings/device/v1/serdes.proto";
 import "settings/device/v1/timesyncics.proto";
 import "settings/device/v1/textapi.proto";
 import "settings/device/v1/logger.proto";
+import "settings/device/v1/gptp.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -37,4 +38,5 @@ message DeviceSettings {
     DeviceSettingsTimesyncICSHardware timeSync = 18;
     repeated DeviceSettingsTextAPI text_api = 19;
     DeviceSettingsLogger logger = 20;
+    DeviceSettingsGPTP gptp = 21;
 }

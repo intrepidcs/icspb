@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsGPTP {
+    uint32 neighbor_prop_delay_thresh_ns = 1;
+    uint32 sys_phc_sync_interval_ns = 2;
+    int8 log_pdelay_req_interval_log2ms = 3;
+    int8 log_sync_interval_log2ms = 4;
+    int8 log_announce_interval_log2ms = 5;
+    uint8 profile = 6;
+    uint8 priority_1 = 7;
+    uint8 priority_2 = 8;
+    uint8 clock_class = 9;
+    uint8 clock_accuracy = 10;
+    uint16 offset_scaled_log_variance = 11;
+    uint8 gptp_port_role = 12;
+    uint8 gptp_enabled_port = 13;
+    uint8 enable_clock_syntonization = 14;
+}
