@@ -11,7 +11,7 @@ message DeviceSettingsCAN {
     uint8 tq_seg_2 = 6;
     uint8 tq_prop = 7;
     uint8 tq_sync = 8;
-    uint16 brp = 9;
+    uint32 brp = 9;
     bool auto_baud = 10;
     uint8 inner_framedelay_25us = 11; // 0 - 375us, 25us resolution
     bool disable_retransmission = 12;
@@ -24,7 +24,7 @@ message DeviceSettingsCANFD {
     uint8 fd_tq_seg_2 = 4;
     uint8 fd_tq_prop = 5;
     uint8 fd_tq_sync = 6;
-    uint16 fd_brp = 7;
+    uint32 fd_brp = 7;
     uint8 fd_tdc = 8;
 }
 

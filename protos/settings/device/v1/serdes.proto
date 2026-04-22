@@ -8,8 +8,8 @@ message DeviceSettingsSerdesCam {
 	SerdesCamMode mode = 2;
 	SerdesCamPixelBitPos bit_pos = 3;
 	SerdesCamVideoFormat video_format = 4; // bytes per pixel
-	uint16 res_width = 5;
-	uint16 res_height = 6;
+	uint32 res_width = 5;
+	uint32 res_height = 6;
 	uint8 frame_skip = 7; // skip every nth frame
 }
 
@@ -144,7 +144,7 @@ enum SerdesCamVideoFormat {
 message DeviceSettingsSerdesPoc {
 	SerdesPocMode mode = 1;
 	uint8 voltage = 2;
-	uint16 chksum = 3; // checksum to protect settings structure (don't want corrupt voltage settings)
+	uint32 chksum = 3; // checksum to protect settings structure (don't want corrupt voltage settings)
 }
 
 enum SerdesPocMode {
@@ -157,8 +157,8 @@ enum SerdesPocMode {
 message DeviceSettingsSerdesGen {
 	SerdesGenFlags flags = 1;
 	SerdesGenModuleID mod_id = 2;
-	uint16 tx_speed = 3; // Mbps per lane, all tx ports
-	uint16 rx_speed = 4; // Mbps per lane, all rx ports
+	uint32 tx_speed = 3; // Mbps per lane, all tx ports
+	uint32 rx_speed = 4; // Mbps per lane, all rx ports
 }
 
 message SerdesGenFlags {

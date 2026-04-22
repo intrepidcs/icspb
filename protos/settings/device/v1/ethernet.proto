@@ -115,7 +115,7 @@ enum MACSpoofingMode {
 // TAP settings
 message TapSettings {
     TapFlags flags = 1;
-    uint16 pair = 2;
+    uint32 pair = 2;
 }
 
 message TapFlags {

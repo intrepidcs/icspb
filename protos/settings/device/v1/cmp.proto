@@ -23,7 +23,7 @@ message CMPStreamFlags {
 message DeviceSettingsCMPGlobal{
     CMPGlobalFlags flags = 1;
     uint8 sparebits = 2;
-    uint16 cmp_device_id = 3;
+    uint32 cmp_device_id = 3;
 }
 
 message CMPGlobalFlags {

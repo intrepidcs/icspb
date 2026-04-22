@@ -4,11 +4,11 @@ package settings.device.v1;
 
 message DeviceSettingsRadReporting {
     RadReportingFlags flags = 1;
-    uint16 temp_interval_ms = 2;
-    uint16 gps_interval_ms = 3;
-    uint16 serdes_interval_ms = 4;
-    uint16 io_interval_ms = 5;
-    uint16 fan_speed_interval_ms = 6;
+    uint32 temp_interval_ms = 2;
+    uint32 gps_interval_ms = 3;
+    uint32 serdes_interval_ms = 4;
+    uint32 io_interval_ms = 5;
+    uint32 fan_speed_interval_ms = 6;
 }
 
 message RadReportingFlags {
