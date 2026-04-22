@@ -105,3 +105,12 @@ enum SWCANAutoswitchMode {
     SWCAN_AUTOSWITCH_WITH_RESISTOR = 2;
     SWCAN_AUTOSWITCH_DISABLED_RESISTOR_ENABLED = 3;
 };
+
+message DeviceSettingsCANSleepId {
+    CANSleepingFlags flags = 1;
+    uint32 id = 2;
+}
+
+message CANSleepingFlags {
+    bool extended = 1;
+}
