@@ -10,7 +10,7 @@ message DeviceSettingsSerdesCam {
 	SerdesCamVideoFormat video_format = 4; // bytes per pixel
 	uint32 res_width = 5;
 	uint32 res_height = 6;
-	uint8 frame_skip = 7; // skip every nth frame
+	uint32 frame_skip = 7; // skip every nth frame
 }
 
 message SerdesCamFlags {
@@ -143,7 +143,7 @@ enum SerdesCamVideoFormat {
 // SERDES power control settings
 message DeviceSettingsSerdesPoc {
 	SerdesPocMode mode = 1;
-	uint8 voltage = 2;
+	uint32 voltage = 2;
 	uint32 chksum = 3; // checksum to protect settings structure (don't want corrupt voltage settings)
 }
 

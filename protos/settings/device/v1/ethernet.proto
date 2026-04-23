@@ -104,7 +104,7 @@ message MACSpoofingSettings {
     bool mac_spoofing_en = 3;
     common.v1.MacAddr mac_addr_original = 1;
     common.v1.MacAddr mac_addr_target = 2;
-    MACSpoofingMode mac_spoofing_isDstOrSrc = 4;
+    MACSpoofingMode mac_spoofing_is_dst_or_src = 4;
 }
 
 enum MACSpoofingMode {
@@ -133,13 +133,13 @@ message TapFlags {
 // T1S settings
 message T1SSettings {
     T1SFlags flags = 1;
-    uint8 max_burst_count = 2;
-    uint8 burst_timer = 3;
-    uint8 max_num_nodes = 4;
-    uint8 local_id = 5;
-    uint8 to_timer = 6;
-    uint8 local_id_alternate = 7;
-    uint8 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
+    uint32 max_burst_count = 2;
+    uint32 burst_timer = 3;
+    uint32 max_num_nodes = 4;
+    uint32 local_id = 5;
+    uint32 to_timer = 6;
+    uint32 local_id_alternate = 7;
+    uint32 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
     bytes multi_id = 9;
 }
 
@@ -155,13 +155,13 @@ message T1SFlags {
 
 // T1L settings
 message T1LSettings {
-    uint8 tx_mode = 1;
+    uint32 tx_mode = 1;
 }
 
 // Ethernet Miscellaneous settings
 message MiscSettings {
     MiscFlags flags = 1;
-    uint8 compliance_mode = 2;
+    uint32 compliance_mode = 2;
 }
 
 message MiscFlags {

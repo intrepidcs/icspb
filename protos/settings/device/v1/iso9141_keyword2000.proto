@@ -7,7 +7,7 @@ message DeviceSettingsISO9141Keyword2000 {
     uint32 spbrg = 2;
     uint32 brgh = 3;
     repeated ISO9141KEYWORD2000InitStep init_steps = 4;
-    uint8 init_step_count = 5;
+    uint32 init_step_count = 5;
     uint32 p2_500us = 6;
     uint32 p3_500us = 7;
     uint32 p4_500us = 8;
@@ -18,4 +18,4 @@ message ISO9141KEYWORD2000InitStep {
     uint32 time_500us = 1;
     uint32 k = 2;
     uint32 l = 3;
-};
+}

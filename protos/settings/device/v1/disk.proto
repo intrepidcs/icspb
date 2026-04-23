@@ -5,7 +5,7 @@ package settings.device.v1;
 message DeviceSettingsDisk {
     DiskLayout disk_layout = 1;
     DiskFormat disk_format = 2;
-    uint32_t disk_enables_mask = 3; // mask of enabled disks in this layout
+    uint32 disk_enables_mask = 3; // mask of enabled disks in this layout
 }
 
 enum DiskLayout {

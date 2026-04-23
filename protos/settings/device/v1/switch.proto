@@ -10,13 +10,13 @@ message DeviceSettingsSwitch {
     bytes enable_phy = 3;
     bytes speed = 4;
     bytes legacy = 5;
-    uint8 port_7_select = 6;
-    uint8 port_8_select = 7;
-    uint8 port_8_speed = 8;
-    uint8 port_8_legacy = 9;
+    uint32 port_7_select = 6;
+    uint32 port_8_select = 7;
+    uint32 port_8_speed = 8;
+    uint32 port_8_legacy = 9;
     common.v1.MacAddr spoofed_mac = 10;
 }
 
 message SwitchFlags {
-    uint8 spoof_mac_flag = 1;
+    uint32 spoof_mac_flag = 1;
 }

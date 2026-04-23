@@ -3,9 +3,9 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsFire3Linux {
-    bool allowBoot = 1;
-    bool useExternalWifiAntenna = 2;
-    LinuxEthConfigPort ethConfigurationPort = 3;
+    bool allow_boot = 1;
+    bool use_external_wifi_antenna = 2;
+    LinuxEthConfigPort eth_configuration_port = 3;
 }
 
 enum LinuxEthConfigPort {

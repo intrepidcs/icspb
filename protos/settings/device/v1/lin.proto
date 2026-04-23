@@ -5,8 +5,8 @@ package settings.device.v1;
 message DeviceSettingsLIN {
 	uint32 baudrate = 1;
 	uint32 spbrg = 2;
-	uint8 brgh = 3;
-	uint8 num_bits_delay = 4;
+	uint32 brgh = 3;
+	uint32 num_bits_delay = 4;
 	LinMasterResistorState master_resistor_state = 5;
 	LinMode mode = 6;
 }

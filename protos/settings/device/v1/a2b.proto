@@ -3,11 +3,11 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsA2B {
-    A2BNodeType nodeType = 1;
+    A2BNodeType node_type = 1;
     A2BFlags flags = 2;
-    A2BTDMMode tdmMode = 3;
-    uint8_t upstreamChannelOffset = 4;
-    uint8_t downstreamChannelOffset = 5;
+    A2BTDMMode tdm_mode = 3;
+    uint32 upstream_channel_offset = 4;
+    uint32 downstream_channel_offset = 5;
 }
 
 enum A2BTDMMode {

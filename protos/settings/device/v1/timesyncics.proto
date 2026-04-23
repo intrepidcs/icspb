@@ -5,6 +5,6 @@ package settings.device.v1;
 message DeviceSettingsTimesyncICSHardware {
 	bool master_enable = 1;
 	bool slave_enable = 2;
-	uint8 master_network = 3;
-	uint8 slave_network = 4;
+	uint32 master_network = 3;
+	uint32 slave_network = 4;
 }

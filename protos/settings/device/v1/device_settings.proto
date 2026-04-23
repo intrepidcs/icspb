@@ -35,13 +35,13 @@ message DeviceSettings {
     DeviceSettingsCANSleepId can_sleep_ids = 10;
     DeviceSettingsDisk disk = 11;
     repeated DeviceSettingsEthernet ethernet = 12;
-    DeviceSettingsFire3Linux fire3linux = 13;
+    DeviceSettingsFire3Linux fire3_linux = 13;
     repeated DeviceSettingsISO9141Keyword2000 iso9141_kwp = 14;
     repeated DeviceSettingsLIN lin = 15;
     repeated DeviceSettingsSerdesCam serdescam = 16;
     repeated DeviceSettingsSerdesPoc serdespoc = 17;
     repeated DeviceSettingsSerdesGen serdesgen = 18;
-    DeviceSettingsTimesyncICSHardware timeSync = 19;
+    DeviceSettingsTimesyncICSHardware time_sync = 19;
     repeated DeviceSettingsTextAPI text_api = 20;
     DeviceSettingsLogger logger = 21;
     DeviceSettingsGPTP gptp = 22;

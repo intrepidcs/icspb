@@ -4,7 +4,7 @@ package settings.device.v1;
 
 message DeviceSettingsLogger {
     LoggerFlags flags = 1;
-    uint8 timeout_seconds = 2;
+    uint32 timeout_seconds = 2;
 }
 
 message LoggerFlags {
