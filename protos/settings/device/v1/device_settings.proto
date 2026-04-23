@@ -22,6 +22,7 @@ import "settings/device/v1/msa_overrides.proto";
 import "settings/device/v1/switch.proto";
 import "settings/device/v1/misc.proto";
 import "settings/device/v1/wbms_gateway.proto";
+import "settings/device/v1/spi_port.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -53,4 +54,5 @@ message DeviceSettings {
     DeviceSettingsSwitch switch_settings = 27;
     DeviceSettingsMisc misc = 28;
     repeated DeviceSettingsWBMSGateway wbms_gateway = 29;
+    repeated DeviceSettingsSPIPort spi_port = 30;
 }

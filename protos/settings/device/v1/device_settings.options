@@ -11,3 +11,4 @@ settings.device.v1.DeviceSettings.serdesgen max_count:4
 settings.device.v1.DeviceSettings.text_api max_count:4
 settings.device.v1.DeviceSettings.cmp_stream max_count:10
 settings.device.v1.DeviceSettings.wbms_gateway max_count:2
+settings.device.v1.DeviceSettings.spi_port max_count:2
