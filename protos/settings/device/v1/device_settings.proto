@@ -21,6 +21,7 @@ import "settings/device/v1/cmp.proto";
 import "settings/device/v1/msa_overrides.proto";
 import "settings/device/v1/switch.proto";
 import "settings/device/v1/misc.proto";
+import "settings/device/v1/wbms_gateway.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -51,4 +52,5 @@ message DeviceSettings {
     DeviceSettingsMSAOverride msa_override = 26;
     DeviceSettingsSwitch switch_settings = 27;
     DeviceSettingsMisc misc = 28;
+    repeated DeviceSettingsWBMSGateway wbms_gateway = 29;
 }

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+message DeviceSettingsWBMSGateway {
+    WBMSFlags flags = 1;
+    uint32 network = 2;
+}
+
+message WBMSFlags {
+    bool canfd_enable = 1;
+}
