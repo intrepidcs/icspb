@@ -23,6 +23,7 @@ import "settings/device/v1/switch.proto";
 import "settings/device/v1/misc.proto";
 import "settings/device/v1/wbms_gateway.proto";
 import "settings/device/v1/spi_port.proto";
+import "settings/device/v1/wil_connection.proto";
 
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
@@ -55,4 +56,5 @@ message DeviceSettings {
     DeviceSettingsMisc misc = 28;
     repeated DeviceSettingsWBMSGateway wbms_gateway = 29;
     repeated DeviceSettingsSPIPort spi_port = 30;
+    repeated DeviceSettingsWILConnection wil_connection = 31;
 }
