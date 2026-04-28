@@ -3,8 +3,8 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsTimesyncICSHardware {
-	bool master_enable = 1;
-	bool slave_enable = 2;
+	bool enable_master = 1;
+	bool enable_slave = 2;
 	uint32 master_network = 3;
 	uint32 slave_network = 4;
 }

@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 import "settings/common/v1/types.proto";
 
 message DeviceSettingsEthernet {
@@ -9,23 +11,19 @@ message DeviceSettingsEthernet {
     Speed speed = 2;
     Mode mode = 3;
     Duplex duplex = 4;
-    bool auto_negotiation = 5;
+    bool an = 5;
     SystemSpeed system_speed = 6;
     IPSettings ip = 7;
-    oneof ae {
-        OpEthernet op = 8;
-        T1SSettings t1s = 9;
-        T1LSettings t1l = 10;
-    }
-    TapSettings tap = 11;
-    MACSpoofingSettings mac_spoofing = 12;
-    MiscSettings misc = 13;
+    AutomotiveEthernetSettings ae = 8;
+    TapSettings tap = 9;
+    MACSpoofingSettings mac_spoofing = 10;
+    MiscSettings misc = 11;
 }
 
 message Flags {
     bool enable_ics_device_hosting = 1;
     bool config_not_allowed = 2;
-    bool macsec_enabled = 3;
+    bool enable_macsec = 3;
     bool enable_preemption = 4;
     bool enable_report_link_quality = 5;
     bool com_in_use = 6;
@@ -82,52 +80,31 @@ message IPFlags {
     bool enable_static_port_for_tcp_comm = 4;
 }
 
-// Automotive Ethernet settings
-message OpEthernet {
-    OpEthernetMode mode = 1;
-    OpEthernetPolarity polarity = 2;
+message AutomotiveEthernetSettings {
+    // generates anonymous C union
+    option (nanopb_msgopt).anonymous_oneof = true;
+    oneof standard {
+        T1Ethernet t1 = 1;
+        T1SSettings t1s = 2;
+        T1LSettings t1l = 3;
+    }
 }
 
-enum OpEthernetMode {
-    ETH_OPMODE_NONE = 0;
-    ETH_OPMODE_IEEE = 1;
-    ETH_OPMODE_LEGACY = 2;
+// T1 settings
+message T1Ethernet {
+    T1Mode mode = 1;
+    T1Polarity polarity = 2;
 }
 
-enum OpEthernetPolarity {
-    ETH_POLARITY_NORMAL = 0;
-    ETH_POLARITY_REVERSED = 1;
+enum T1Mode {
+    T1_MODE_NONE = 0;
+    T1_MODE_IEEE = 1;
+    T1_MODE_LEGACY = 2;
 }
 
-// MAC spoofing settings
-message MACSpoofingSettings {
-    bool mac_spoofing_en = 3;
-    common.v1.MacAddr mac_addr_original = 1;
-    common.v1.MacAddr mac_addr_target = 2;
-    MACSpoofingMode mac_spoofing_is_dst_or_src = 4;
-}
-
-enum MACSpoofingMode {
-    MAC_SPOOF_DST_ADDR = 0;
-    MAC_SPOOF_SRC_ADDR = 1;
-};
-
-// TAP settings
-message TapSettings {
-    TapFlags flags = 1;
-    uint32 pair = 2;
-}
-
-message TapFlags {
-    bool enable_switch = 1;
-    bool enable_ptp = 2;
-    bool enable_tx_receipt = 3;
-    bool enable_tap_to_vspy = 4;
-    bool enable_cut_through = 5;
-    bool store_and_forward = 6;
-    bool disable_tap_frames_to_host = 7;
-    bool show_tx_receipt = 8;
-    bool forward_TC10_events = 9;
+enum T1Polarity {
+    T1_POLARITY_NORMAL = 0;
+    T1_POLARITY_REVERSED = 1;
 }
 
 // T1S settings
@@ -157,6 +134,38 @@ message T1SFlags {
 message T1LSettings {
     uint32 tx_mode = 1;
 }
+
+// TAP settings
+message TapSettings {
+    TapFlags flags = 1;
+    uint32 pair = 2;
+}
+
+message TapFlags {
+    bool enable_switch = 1;
+    bool enable_ptp = 2;
+    bool enable_tx_receipt = 3;
+    bool enable_tap_to_vspy = 4;
+    bool enable_cut_through = 5;
+    bool store_and_forward = 6;
+    bool disable_tap_frames_to_host = 7;
+    bool show_tx_receipt = 8;
+    bool forward_TC10_events = 9;
+}
+
+// MAC spoofing settings
+message MACSpoofingSettings {
+    bool enable_mac_spoofing = 3;
+    common.v1.MacAddr mac_addr_original = 1;
+    common.v1.MacAddr mac_addr_target = 2;
+    MACSpoofingMode mac_spoofing_is_dst_or_src = 4;
+}
+
+enum MACSpoofingMode {
+    MAC_SPOOF_DST_ADDR = 0;
+    MAC_SPOOF_SRC_ADDR = 1;
+};
+
 
 // Ethernet Miscellaneous settings
 message MiscSettings {

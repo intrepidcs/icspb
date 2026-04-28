@@ -2,19 +2,33 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsGPTP {
     uint32 neighbor_prop_delay_thresh_ns = 1;
     uint32 sys_phc_sync_interval_ns = 2;
     int8 log_pdelay_req_interval_log2ms = 3;
     int8 log_sync_interval_log2ms = 4;
     int8 log_announce_interval_log2ms = 5;
-    uint32 profile = 6;
+    GPTPProfile profile = 6;
     uint32 priority_1 = 7;
     uint32 priority_2 = 8;
     uint32 clock_class = 9;
     uint32 clock_accuracy = 10;
     uint32 offset_scaled_log_variance = 11;
-    uint32 gptp_port_role = 12;
-    uint32 gptp_enabled_port = 13;
-    uint32 enable_clock_syntonization = 14;
+    RPTPRole port_role = 12;
+    uint32 enabled_port = 13;
+    bool enable_clock_syntonization = 14;
 }
+
+enum GPTPProfile {
+    GPTP_PROFILE_STANDARD = 0;
+    GPTP_PROFILE_AUTOMOTIVE = 1;
+};
+
+enum RPTPRole {
+    RPTP_ROLE_DISABLED = 0;
+    RPTP_ROLE_PASSIVE = 1;
+    RPTP_ROLE_MASTER = 2;
+    RPTP_ROLE_SLAVE = 3;
+};

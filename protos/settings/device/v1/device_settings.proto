@@ -8,7 +8,7 @@ import "settings/device/v1/a2b.proto";
 import "settings/device/v1/can.proto";
 import "settings/device/v1/disk.proto";
 import "settings/device/v1/ethernet.proto";
-import "settings/device/v1/fire3linux.proto";
+import "settings/device/v1/linux.proto";
 import "settings/device/v1/iso9141_keyword2000.proto";
 import "settings/device/v1/lin.proto";
 import "settings/device/v1/serdes.proto";
@@ -16,10 +16,9 @@ import "settings/device/v1/timesyncics.proto";
 import "settings/device/v1/textapi.proto";
 import "settings/device/v1/logger.proto";
 import "settings/device/v1/gptp.proto";
-import "settings/device/v1/rad_reporting.proto";
+import "settings/device/v1/reporting.proto";
 import "settings/device/v1/cmp.proto";
 import "settings/device/v1/msa_overrides.proto";
-import "settings/device/v1/switch.proto";
 import "settings/device/v1/misc.proto";
 import "settings/device/v1/wbms_gateway.proto";
 import "settings/device/v1/spi_port.proto";
@@ -29,32 +28,42 @@ message DeviceSettings {
     DeviceSettingsFlags flags = 1;
     DeviceSettingsNetworkEnables network_enables = 2;
     DeviceSettingsNetworkEnables termination_enables = 3;
-    DeviceSettingsA2B a2b_monitor = 4;
-    DeviceSettingsA2B a2b_node = 5;
-    repeated DeviceSettingsCAN can = 6;
-    repeated DeviceSettingsCANFD canfd = 7;
-    repeated DeviceSettingsSWCAN swcan = 8;
-    repeated DeviceSettingsCAN lsftcan = 9;
-    DeviceSettingsCANSleepId can_sleep_ids = 10;
-    DeviceSettingsDisk disk = 11;
-    repeated DeviceSettingsEthernet ethernet = 12;
-    DeviceSettingsFire3Linux fire3_linux = 13;
-    repeated DeviceSettingsISO9141Keyword2000 iso9141_kwp = 14;
-    repeated DeviceSettingsLIN lin = 15;
-    repeated DeviceSettingsSerdesCam serdescam = 16;
-    repeated DeviceSettingsSerdesPoc serdespoc = 17;
-    repeated DeviceSettingsSerdesGen serdesgen = 18;
-    DeviceSettingsTimesyncICSHardware time_sync = 19;
-    repeated DeviceSettingsTextAPI text_api = 20;
-    DeviceSettingsLogger logger = 21;
-    DeviceSettingsGPTP gptp = 22;
-    DeviceSettingsRadReporting rad_reporting = 23;
-    repeated DeviceSettingsCMPStream cmp_stream = 24;
-    DeviceSettingsCMPGlobal cmp_global = 25;
-    DeviceSettingsMSAOverride msa_override = 26;
-    DeviceSettingsSwitch switch_settings = 27;
-    DeviceSettingsMisc misc = 28;
-    repeated DeviceSettingsWBMSGateway wbms_gateway = 29;
-    repeated DeviceSettingsSPIPort spi_port = 30;
-    repeated DeviceSettingsWILConnection wil_connection = 31;
+    repeated DeviceSettingsA2B a2b = 4;
+    DeviceSettingsCANGroup can = 5;
+    DeviceSettingsDisk disk = 6;
+    repeated DeviceSettingsEthernet ethernet = 7;
+    DeviceSettingsLINGroup lin = 8;
+    DeviceSettingsLinux fire3_linux = 9;
+    DeviceSettingsSerdesGroup serdes = 10;
+    DeviceSettingsTimesyncICSHardware time_sync = 11;
+    repeated DeviceSettingsTextAPI text_api = 12;
+    DeviceSettingsLogger logger = 13;
+    DeviceSettingsGPTP gptp = 14;
+    DeviceSettingsReporting reporting = 15;
+    repeated DeviceSettingsCMPStream cmp_stream = 16;
+    DeviceSettingsCMPGlobal cmp_global = 17;
+    DeviceSettingsMSAOverride msa_override = 18;
+    DeviceSettingsMisc misc = 19;
+    repeated DeviceSettingsWBMSGateway wbms_gateway = 20;
+    repeated DeviceSettingsSPIPort spi_port = 21;
+    repeated DeviceSettingsWILConnection wil_connection = 22;
+}
+
+message DeviceSettingsCANGroup {
+    repeated DeviceSettingsCAN can = 1;
+    repeated DeviceSettingsCANFD fd = 2;
+    repeated DeviceSettingsSWCAN sw = 3;
+    repeated DeviceSettingsCAN lsft = 4;
+    DeviceSettingsCANSleepId sleep_id = 5;
+}
+
+message DeviceSettingsLINGroup {
+    repeated DeviceSettingsLIN lin = 1;
+    repeated DeviceSettingsISO9141Keyword2000 iso9141_kwp = 2;
+}
+
+message DeviceSettingsSerdesGroup {
+    repeated DeviceSettingsSerdesCam cam = 1;
+    repeated DeviceSettingsSerdesPoc poc = 2;
+    repeated DeviceSettingsSerdesGen gen = 3;
 }

@@ -2,10 +2,12 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsDisk {
-    DiskLayout disk_layout = 1;
-    DiskFormat disk_format = 2;
-    uint32 disk_enables_mask = 3; // mask of enabled disks in this layout
+    DiskLayout layout = 1;
+    DiskFormat format = 2;
+    uint32 enables_mask = 3; // mask of enabled disks in this layout
 }
 
 enum DiskLayout {

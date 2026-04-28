@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsCAN {
     CANMode mode = 1;
     CANSetBaudrateType set_baudrate = 2;
@@ -18,14 +20,14 @@ message DeviceSettingsCAN {
 }
 
 message DeviceSettingsCANFD {
-    CANFDMode fd_mode = 1;
-    CANBaudrate fd_baudrate = 2;
-    uint32 fd_tq_seg_1 = 3;
-    uint32 fd_tq_seg_2 = 4;
-    uint32 fd_tq_prop = 5;
-    uint32 fd_tq_sync = 6;
-    uint32 fd_brp = 7;
-    uint32 fd_tdc = 8;
+    CANFDMode mode = 1;
+    CANBaudrate baudrate = 2;
+    uint32 tq_seg_1 = 3;
+    uint32 tq_seg_2 = 4;
+    uint32 tq_prop = 5;
+    uint32 tq_sync = 6;
+    uint32 brp = 7;
+    uint32 tdc = 8;
 }
 
 message DeviceSettingsSWCAN {
@@ -43,50 +45,50 @@ message DeviceSettingsSWCAN {
 }
 
 enum CANSetBaudrateType {
-    AUTO = 0;
-    TQ = 1;
+    CAN_SET_BAUDRATE_AUTO = 0;
+    CAN_SET_BAUDRATE_TQ = 1;
 }
 
 enum CANBaudrate {
-    BPS20 = 0;
-    BPS33 = 1;
-    BPS50 = 2;
-    BPS62 = 3;
-    BPS83 = 4;
-    BPS100 = 5;
-    BPS125 = 6;
-    BPS250 = 7;
-    BPS500 = 8;
-    BPS800 = 9;
-    BPS1000 = 10;
-    BPS666 = 11;
-    BPS2000 = 12;
-    BPS4000 = 13;
-    BPS5000 = 14;
-    BPS6667 = 15;
-    BPS8000 = 16;
-    BPS10000 = 17;
+    CAN_BAUD_BPS20 = 0;
+    CAN_BAUD_BPS33 = 1;
+    CAN_BAUD_BPS50 = 2;
+    CAN_BAUD_BPS62 = 3;
+    CAN_BAUD_BPS83 = 4;
+    CAN_BAUD_BPS100 = 5;
+    CAN_BAUD_BPS125 = 6;
+    CAN_BAUD_BPS250 = 7;
+    CAN_BAUD_BPS500 = 8;
+    CAN_BAUD_BPS800 = 9;
+    CAN_BAUD_BPS1000 = 10;
+    CAN_BAUD_BPS666 = 11;
+    CAN_BAUD_BPS2000 = 12;
+    CAN_BAUD_BPS4000 = 13;
+    CAN_BAUD_BPS5000 = 14;
+    CAN_BAUD_BPS6667 = 15;
+    CAN_BAUD_BPS8000 = 16;
+    CAN_BAUD_BPS10000 = 17;
 }
 
 enum CANMode {
-    NORMAL = 0;
-    icsDISABLE = 1;
-    LOOPBACK = 2;
-    LISTEN_ONLY = 3;
-    LISTEN_ALL = 7;
-    DEFAULT_NORMAL = 0x80;
+    CAN_MODE_NORMAL = 0;
+    CAN_MODE_icsDISABLE = 1;
+    CAN_MODE_LOOPBACK = 2;
+    CAN_MODE_LISTEN_ONLY = 3;
+    CAN_MODE_LISTEN_ALL = 7;
+    CAN_MODE_DEFAULT_NORMAL = 0x80;
 }
 
 enum CANTransceiverMode {
-    TRANS_AUTO = 0;
-    TRANS_ENABLED = 1;
-    TRANS_DISABLED = 2;
-    TRANS_HIGH_VOLTAGE = 3;
-    TRANS_HIGH_SPEED = 4;
+    CAN_TRANS_AUTO = 0;
+    CAN_TRANS_ENABLED = 1;
+    CAN_TRANS_DISABLED = 2;
+    CAN_TRANS_HIGH_VOLTAGE = 3;
+    CAN_TRANS_HIGH_SPEED = 4;
 }
 
 enum CANFDMode {
-    NO_CANFD = 0;
+    CANFD_DISABLED = 0;
     CANFD_ENABLED = 1;
     CANFD_BRS_ENABLED = 2;
     CANFD_ENABLED_ISO = 3;
@@ -94,9 +96,9 @@ enum CANFDMode {
 }
 
 enum CANNetworkType {
-    DWCAN = 0;
-    LSFTCAN = 1;
-    SWCAN = 2;
+    CAN_TYPE_DWCAN = 0;
+    CAN_TYPE_LSFTCAN = 1;
+    CAN_TYPE_SWCAN = 2;
 }
 
 enum SWCANAutoswitchMode {

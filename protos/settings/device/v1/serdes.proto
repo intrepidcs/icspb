@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 // SERDES camera settings
 message DeviceSettingsSerdesCam {
 	SerdesCamFlags flags = 1;
@@ -15,8 +17,8 @@ message DeviceSettingsSerdesCam {
 
 message SerdesCamFlags {
     bool enable = 1;
-    bool rtsp_stream_enable = 2;
-    bool auto_detect_resolution = 3;
+    bool enable_rtsp_stream = 2;
+    bool enable_auto_detect_resolution = 3;
     bool enable_configuration = 4;
     bool enable_logging = 5;
     bool forward_port_0 = 6;

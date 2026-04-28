@@ -2,31 +2,33 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsA2B {
-    A2BNodeType node_type = 1;
+    A2BNodeType type = 1;
     A2BFlags flags = 2;
-    A2BTDMMode tdm_mode = 3;
+    A2BTDMMode mode = 3;
     uint32 upstream_channel_offset = 4;
     uint32 downstream_channel_offset = 5;
 }
 
 enum A2BTDMMode {
-    A2B_TDM_MODE_TDM2 = 0;
-    A2B_TDM_MODE_TDM4 = 1;
-    A2B_TDM_MODE_TDM8 = 2;
-    A2B_TDM_MODE_TDM12 = 3;
-    A2B_TDM_MODE_TDM16 = 4;
-    A2B_TDM_MODE_TDM20 = 5;
-    A2B_TDM_MODE_TDM24 = 6;
-    A2B_TDM_MODE_TDM32 = 7;
+    A2B_MODE_TDM2 = 0;
+    A2B_MODE_TDM4 = 1;
+    A2B_MODE_TDM8 = 2;
+    A2B_MODE_TDM12 = 3;
+    A2B_MODE_TDM16 = 4;
+    A2B_MODE_TDM20 = 5;
+    A2B_MODE_TDM24 = 6;
+    A2B_MODE_TDM32 = 7;
 }
 
 enum A2BNodeType {
-    A2B_NODE_TYPE_MONITOR = 0;
-    A2B_NODE_TYPE_MASTER = 1;
-    A2B_NODE_TYPE_SLAVE = 2;
+    A2B_TYPE_MONITOR = 0;
+    A2B_TYPE_MASTER = 1;
+    A2B_TYPE_SLAVE = 2;
 }
 
 message A2BFlags {
-    bool a2b_settings_flag_16bit_channels = 1;
+    bool channels_16bit = 1;
 }

@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsMisc {
     int32 iso15765_separation_time_offset = 1;
     uint32 ain_sample_period = 2;

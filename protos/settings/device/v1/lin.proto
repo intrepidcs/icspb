@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsLIN {
 	uint32 baudrate = 1;
 	uint32 spbrg = 2;
@@ -12,13 +14,13 @@ message DeviceSettingsLIN {
 }
 
 enum LinMasterResistorState {
-	RESISTOR_ON = 0;
-	RESISTOR_OFF = 1;
+	LIN_MASTER_RESISTOR_STATE_ON = 0;
+	LIN_MASTER_RESISTOR_STATE_OFF = 1;
 }
 
 enum LinMode {
-	SLEEP_MODE = 0;
-	SLOW_MODE = 1;
-	NORMAL_MODE = 2;
-	FAST_MODE = 3;
+	LIN_MODE_SLEEP = 0;
+	LIN_MODE_SLOW = 1;
+	LIN_MODE_NORMAL = 2;
+	LIN_MODE_FAST = 3;
 }

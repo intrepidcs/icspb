@@ -8,5 +8,5 @@ message DeviceSettingsWBMSGateway {
 }
 
 message WBMSFlags {
-    bool canfd_enable = 1;
+    bool enable_canfd = 1;
 }

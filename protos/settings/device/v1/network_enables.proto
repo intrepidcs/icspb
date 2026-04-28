@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+option (nanopb_fileopt).long_names = false;
+
 message DeviceSettingsNetworkEnables {
     DeviceSettingsNetworkEnablesSWCAN swcan = 1;
     DeviceSettingsNetworkEnablesDWCAN dwcan = 2;
@@ -22,8 +24,8 @@ message DeviceSettingsNetworkEnables {
 }
 
 message DeviceSettingsNetworkEnablesSWCAN {
-    bool SWCAN_1 = 1;
-    bool SWCAN_2 = 2;
+    bool SWCAN_01 = 1;
+    bool SWCAN_02 = 2;
 }
 
 message DeviceSettingsNetworkEnablesDWCAN {
@@ -46,20 +48,20 @@ message DeviceSettingsNetworkEnablesDWCAN {
 }
 
 message DeviceSettingsNetworkEnablesLSFTCAN {
-    bool LSFTCAN_1 = 1;
-    bool LSFTCAN_2 = 2;
+    bool LSFTCAN_01 = 1;
+    bool LSFTCAN_02 = 2;
 }
 
 message DeviceSettingsNetworkEnablesLIN {
-    bool LIN_1 = 1;
-    bool LIN_2 = 2;
-    bool LIN_3 = 3;
-    bool LIN_4 = 4;
-    bool LIN_5 = 5;
-    bool LIN_6 = 6;
-    bool LIN_7 = 7;
-    bool LIN_8 = 8;
-    bool LIN_9 = 9;
+    bool LIN_01 = 1;
+    bool LIN_02 = 2;
+    bool LIN_03 = 3;
+    bool LIN_04 = 4;
+    bool LIN_05 = 5;
+    bool LIN_06 = 6;
+    bool LIN_07 = 7;
+    bool LIN_08 = 8;
+    bool LIN_09 = 9;
     bool LIN_10 = 10;
     bool LIN_11 = 11;
     bool LIN_12 = 12;
@@ -70,15 +72,15 @@ message DeviceSettingsNetworkEnablesLIN {
 }
 
 message DeviceSettingsNetworkEnablesKLine {
-    bool KLINE_1 = 1;
-    bool KLINE_2 = 2;
-    bool KLINE_3 = 3;
-    bool KLINE_4 = 4;
+    bool KLINE_01 = 1;
+    bool KLINE_02 = 2;
+    bool KLINE_03 = 3;
+    bool KLINE_04 = 4;
 }
 
 message DeviceSettingsNetworkEnablesUART {
-    bool UART_1 = 1;
-    bool UART_2 = 2;
+    bool UART_01 = 1;
+    bool UART_02 = 2;
 }
 
 message DeviceSettingsNetworkEnablesMOST {
@@ -97,67 +99,67 @@ message DeviceSettingsNetworkEnablesFlexRay {
 
 message DeviceSettingsNetworkEnablesEthernet {
     bool ETHERNET_DAQ = 1;
-    bool ETHERNET_1 = 2;
-    bool ETHERNET_2 = 3;
-    bool ETHERNET_3 = 4;
+    bool ETHERNET_01 = 2;
+    bool ETHERNET_02 = 3;
+    bool ETHERNET_03 = 4;
 }
 
-message DeviceSettingsNetworkEnablesOpEthernet {
-    bool OP_ETH_1 = 5;
-    bool OP_ETH_2 = 6;
-    bool OP_ETH_3 = 7;
-    bool OP_ETH_4 = 8;
-    bool OP_ETH_5 = 9;
-    bool OP_ETH_6 = 10;
-    bool OP_ETH_7 = 11;
-    bool OP_ETH_8 = 12;
-    bool OP_ETH_9 = 13;
-    bool OP_ETH_10 = 14;
-    bool OP_ETH_11 = 15;
-    bool OP_ETH_12 = 16;
-    bool OP_ETH_13 = 17;
-    bool OP_ETH_14 = 18;
-    bool OP_ETH_15 = 19;
-    bool OP_ETH_16 = 20;
+message DeviceSettingsNetworkEnablesAEEthernet {
+    bool AE_ETH_01 = 5;
+    bool AE_ETH_02 = 6;
+    bool AE_ETH_03 = 7;
+    bool AE_ETH_04 = 8;
+    bool AE_ETH_05 = 9;
+    bool AE_ETH_06 = 10;
+    bool AE_ETH_07 = 11;
+    bool AE_ETH_08 = 12;
+    bool AE_ETH_09 = 13;
+    bool AE_ETH_10 = 14;
+    bool AE_ETH_11 = 15;
+    bool AE_ETH_12 = 16;
+    bool AE_ETH_13 = 17;
+    bool AE_ETH_14 = 18;
+    bool AE_ETH_15 = 19;
+    bool AE_ETH_16 = 20;
 }
 
 message DeviceSettingsNetworkEnablesI2C {
-    bool I2C_1 = 1;
-    bool I2C_2 = 2;
-    bool I2C_3 = 3;
-    bool I2C_4 = 4;
+    bool I2C_01 = 1;
+    bool I2C_02 = 2;
+    bool I2C_03 = 3;
+    bool I2C_04 = 4;
 }
 
 message DeviceSettingsNetworkEnablesA2B {
-    bool A2B_1 = 1;
-    bool A2B_2 = 2;
+    bool A2B_01 = 1;
+    bool A2B_02 = 2;
 }
 
 message DeviceSettingsNetworkEnablesWBMS {
-    bool WBMS_1 = 1;
-    bool WBMS_2 = 2;
+    bool WBMS_01 = 1;
+    bool WBMS_02 = 2;
 }
 
 message DeviceSettingsNetworkEnablesMDIO {
-    bool MDIO_1 = 1;
-    bool MDIO_2 = 2;
-    bool MDIO_3 = 3;
-    bool MDIO_4 = 4;
-    bool MDIO_5 = 5;
-    bool MDIO_6 = 6;
-    bool MDIO_7 = 7;
-    bool MDIO_8 = 8;
+    bool MDIO_01 = 1;
+    bool MDIO_02 = 2;
+    bool MDIO_03 = 3;
+    bool MDIO_04 = 4;
+    bool MDIO_05 = 5;
+    bool MDIO_06 = 6;
+    bool MDIO_07 = 7;
+    bool MDIO_08 = 8;
 }
 
 message DeviceSettingsNetworkEnablesSPI {
-    bool SPI_1 = 1;
-    bool SPI_2 = 2;
-    bool SPI_3 = 3;
-    bool SPI_4 = 4;
-    bool SPI_5 = 5;
-    bool SPI_6 = 6;
-    bool SPI_7 = 7;
-    bool SPI_8 = 8;
+    bool SPI_01 = 1;
+    bool SPI_02 = 2;
+    bool SPI_03 = 3;
+    bool SPI_04 = 4;
+    bool SPI_05 = 5;
+    bool SPI_06 = 6;
+    bool SPI_07 = 7;
+    bool SPI_08 = 8;
 }
 
 message DeviceSettingsNetworkEnablesMisc {

@@ -2,10 +2,12 @@ syntax = "proto3";
 
 package settings.device.v1;
 
-message DeviceSettingsFire3Linux {
+option (nanopb_fileopt).long_names = false;
+
+message DeviceSettingsLinux {
     bool allow_boot = 1;
     bool use_external_wifi_antenna = 2;
-    LinuxEthConfigPort eth_configuration_port = 3;
+    LinuxEthConfigPort port = 3;
 }
 
 enum LinuxEthConfigPort {

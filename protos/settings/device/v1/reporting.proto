@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package settings.device.v1;
+
+option (nanopb_fileopt).long_names = false;
+
+message DeviceSettingsReporting {
+    RadReportingFlags flags = 1;
+    uint32 temp_interval_ms = 2;
+    uint32 gps_interval_ms = 3;
+    uint32 serdes_interval_ms = 4;
+    uint32 io_interval_ms = 5;
+    uint32 fan_speed_interval_ms = 6;
+}
+
+message ReportingFlags {
+    bool report_temp = 1;
+    bool report_mic2_gps = 2;
+    bool report_int_gps = 3;
+    bool report_mic2_gps_2 = 4;
+    bool report_misc1_din = 5;
+    bool report_misc2_din = 6;
+    bool report_misc1_pwmin = 7;
+    bool report_misc2_pwmin = 8;
+    bool report_ain1 = 9;
+    bool report_serdes = 10;
+    bool report_fan_speed = 11;
+    bool report_orientation = 12;
+}
