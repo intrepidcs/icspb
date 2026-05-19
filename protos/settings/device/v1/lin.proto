@@ -5,20 +5,19 @@ package settings.device.v1;
 option (nanopb_fileopt).long_names = false;
 
 message DeviceSettingsLIN {
-	uint32 baudrate = 1;
-	uint32 spbrg = 2;
-	uint32 brgh = 3;
-	uint32 num_bits_delay = 4;
-	LinMasterResistorState master_resistor_state = 5;
-	LinMode mode = 6;
+	DeviceSettingsLINFlags flags = 1;
+	DeviceSettingsLINMode mode = 2;
+	uint32 baudrate = 3;
+	uint32 spbrg = 4;
+	uint32 brgh = 5;
+	uint32 num_bits_delay = 6;
 }
 
-enum LinMasterResistorState {
-	LIN_MASTER_RESISTOR_STATE_ON = 0;
-	LIN_MASTER_RESISTOR_STATE_OFF = 1;
+message DeviceSettingsLINFlags {
+	bool master_resistor_on = 1;
 }
 
-enum LinMode {
+enum DeviceSettingsLINMode {
 	LIN_MODE_SLEEP = 0;
 	LIN_MODE_SLOW = 1;
 	LIN_MODE_NORMAL = 2;

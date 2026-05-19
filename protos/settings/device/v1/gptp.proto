@@ -5,30 +5,42 @@ package settings.device.v1;
 option (nanopb_fileopt).long_names = false;
 
 message DeviceSettingsGPTP {
-    uint32 neighbor_prop_delay_thresh_ns = 1;
-    uint32 sys_phc_sync_interval_ns = 2;
-    int8 log_pdelay_req_interval_log2ms = 3;
-    int8 log_sync_interval_log2ms = 4;
-    int8 log_announce_interval_log2ms = 5;
-    GPTPProfile profile = 6;
-    uint32 priority_1 = 7;
-    uint32 priority_2 = 8;
-    uint32 clock_class = 9;
-    uint32 clock_accuracy = 10;
-    uint32 offset_scaled_log_variance = 11;
-    RPTPRole port_role = 12;
-    uint32 enabled_port = 13;
-    bool enable_clock_syntonization = 14;
+    DeviceSettingsGPTPFlags flags = 1;
+    DeviceSettingsGPTPProfile profile = 2;
+    uint32 port = 3;
+    uint32 sys_phc_sync_interval_ns = 4;
+    DeviceSettingsGPTPStandard standard = 5;
+    DeviceSettingsGPTPAutomotive automotive = 6;
 }
 
-enum GPTPProfile {
+message DeviceSettingsGPTPFlags {
+    bool enable_clock_syntonization = 1;
+}
+
+enum DeviceSettingsGPTPProfile {
     GPTP_PROFILE_STANDARD = 0;
     GPTP_PROFILE_AUTOMOTIVE = 1;
-};
+}
 
-enum RPTPRole {
+enum DeviceSettingsGPTPRole {
     RPTP_ROLE_DISABLED = 0;
     RPTP_ROLE_PASSIVE = 1;
     RPTP_ROLE_MASTER = 2;
     RPTP_ROLE_SLAVE = 3;
-};
+}
+
+message DeviceSettingsGPTPStandard {
+    int32 announce_interval_log2ms = 1;
+    uint32 neighbor_prop_delay_thresh_ns = 2;
+    uint32 priority_1 = 3;
+    uint32 priority_2 = 4;
+    uint32 clock_class = 5;
+    uint32 clock_accuracy = 6;
+    uint32 offset_scaled_log_variance = 7;
+}
+
+message DeviceSettingsGPTPAutomotive {
+    int32 pdelay_req_interval_log2ms = 1;
+    int32 sync_interval_log2ms = 2;
+    DeviceSettingsGPTPRole role = 3;
+}

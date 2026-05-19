@@ -6,42 +6,39 @@ option (nanopb_fileopt).long_names = false;
 
 // SERDES camera settings
 message DeviceSettingsSerdesCam {
-	SerdesCamFlags flags = 1;
-	SerdesCamMode mode = 2;
-	SerdesCamPixelBitPos bit_pos = 3;
-	SerdesCamVideoFormat video_format = 4; // bytes per pixel
+	DeviceSettingsSerdesCamCamFlags flags = 1;
+	DeviceSettingsSerdesCamMode mode = 2;
+	DeviceSettingsSerdesCamPixelBitPos bit_pos = 3;
+	DeviceSettingsSerdesCamVideoFormat video_format = 4; // bytes per pixel
 	uint32 res_width = 5;
 	uint32 res_height = 6;
 	uint32 frame_skip = 7; // skip every nth frame
 }
 
-message SerdesCamFlags {
+message DeviceSettingsSerdesCamCamFlags {
     bool enable = 1;
     bool enable_rtsp_stream = 2;
     bool enable_auto_detect_resolution = 3;
     bool enable_configuration = 4;
     bool enable_logging = 5;
-    bool forward_port_0 = 6;
-    bool forward_port_1 = 7;
-    bool forward_port_2 = 8;
-    bool forward_port_3 = 9;
+    repeated bool forward_port = 6 [(nanopb).max_count = 4, (nanopb).fixed_count = true];
 }
 
-enum SerdesCamMode {
+enum DeviceSettingsSerdesCamMode {
 	SERDESCAM_MODE_TAP_REPEATER = 0;
 	SERDESCAM_MODE_SPLITTER = 1;
 	SERDESCAM_MODE_LOG_ONLY = 2;
 	SERDESCAM_MODE_CUSTOM = 3;
 }
 
-enum SerdesCamPixelBitPos {
+enum DeviceSettingsSerdesCamPixelBitPos {
 	SERDESCAM_PIXEL_BIT_POS_0 = 0;
 	SERDESCAM_PIXEL_BIT_POS_1 = 1;
 	SERDESCAM_PIXEL_BIT_POS_2 = 2;
 	SERDESCAM_PIXEL_BIT_POS_3 = 3;
 }
 
-enum SerdesCamVideoFormat {
+enum DeviceSettingsSerdesCamVideoFormat {
 	SERDESCAM_VIDEO_FORMAT_UYVY_422_8 = 0; // packed YUV 4:2:2, 16bpp, Cb Y0 Cr Y1
 	SERDESCAM_VIDEO_FORMAT_YUYV_422_8 = 1; // packed YUV 4:2:2, 16bpp, Y0 Cb Y1 Cr
 	SERDESCAM_VIDEO_FORMAT_YVYU_422_8 = 2; // packed YUV 4:2:2, 16bpp, Y0 Cr Y1 Cb
@@ -144,12 +141,12 @@ enum SerdesCamVideoFormat {
 
 // SERDES power control settings
 message DeviceSettingsSerdesPoc {
-	SerdesPocMode mode = 1;
+	DeviceSettingsSerdesPocMode mode = 1;
 	uint32 voltage = 2;
 	uint32 chksum = 3; // checksum to protect settings structure (don't want corrupt voltage settings)
 }
 
-enum SerdesPocMode {
+enum DeviceSettingsSerdesPocMode {
 	SERDESPOC_MODE_DISABLED = 0;
 	SERDESPOC_MODE_SUPPLY = 1;
 	SERDESPOC_MODE_SERIALIZER = 2;
@@ -157,22 +154,22 @@ enum SerdesPocMode {
 
 // SERDES generator settings
 message DeviceSettingsSerdesGen {
-	SerdesGenFlags flags = 1;
-	SerdesGenModuleID mod_id = 2;
+	DeviceSettingsSerdesGenFlags flags = 1;
+	DeviceSettingsSerdesGenModuleID module_id = 2;
 	uint32 tx_speed = 3; // Mbps per lane, all tx ports
 	uint32 rx_speed = 4; // Mbps per lane, all rx ports
 }
 
-message SerdesGenFlags {
+message DeviceSettingsSerdesGenFlags {
     bool enable_pattern_generator = 1;
 }
 
-enum SerdesGenModuleID {
+enum DeviceSettingsSerdesGenModuleID {
 	SERDESGEN_MOD_ID_NONE = 0;
 	SERDESGEN_MOD_ID_FPD3_2x2 = 1;
 	SERDESGEN_MOD_ID_GMSL2_2x2 = 2;
 	SERDESGEN_MOD_ID_GMSL1_4x4 = 3;
 	SERDESGEN_MOD_ID_FPD3_TO_GMSL2_2x2 = 4;
 	// new modules go above this line
-	SERDESGEN_MOD_ID_UNKNOWN = -1,
+	SERDESGEN_MOD_ID_UNKNOWN = -1;
 }

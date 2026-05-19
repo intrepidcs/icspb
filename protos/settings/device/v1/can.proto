@@ -5,51 +5,48 @@ package settings.device.v1;
 option (nanopb_fileopt).long_names = false;
 
 message DeviceSettingsCAN {
-    CANMode mode = 1;
-    CANSetBaudrateType set_baudrate = 2;
-    CANBaudrate baudrate = 3;
-    CANTransceiverMode transceiver_mode = 4;
-    uint32 tq_seg_1 = 5;
-    uint32 tq_seg_2 = 6;
-    uint32 tq_prop = 7;
-    uint32 tq_sync = 8;
-    uint32 brp = 9;
-    bool auto_baud = 10;
-    uint32 inner_framedelay_25us = 11; // 0 - 375us, 25us resolution
-    bool disable_retransmission = 12;
+    DeviceSettingsCANNetworkType network_type = 1;
+    DeviceSettingsCANMode mode = 2;
+    DeviceSettingsCANSetBaudrateType set_baudrate = 3;
+    DeviceSettingsCANBaudrate baudrate = 4;
+    bool auto_baud = 5;
+    uint32 tq_seg_1 = 6;
+    uint32 tq_seg_2 = 7;
+    uint32 tq_prop = 8;
+    uint32 tq_sync = 9;
+    uint32 brp = 10;
+    DeviceSettingsCANTransceiverMode transceiver_mode = 11;
+    uint32 inner_framedelay_25us = 12; // 0 - 375us, 25us resolution
+    bool disable_retransmission = 13;
+    uint32 tdc = 14;
+    DeviceSettingsSWCANAutoswitchMode auto_switch_mode = 15;
 }
 
-message DeviceSettingsCANFD {
-    CANFDMode mode = 1;
-    CANBaudrate baudrate = 2;
-    uint32 tq_seg_1 = 3;
-    uint32 tq_seg_2 = 4;
-    uint32 tq_prop = 5;
-    uint32 tq_sync = 6;
-    uint32 brp = 7;
-    uint32 tdc = 8;
+enum DeviceSettingsCANNetworkType {
+    CAN_TYPE_DWCAN = 0;
+    CAN_TYPE_LSFTCAN = 1;
+    CAN_TYPE_SWCAN = 2;
 }
 
-message DeviceSettingsSWCAN {
-    CANMode mode = 1;
-    CANSetBaudrateType set_baudrate = 2;
-    CANBaudrate baudrate = 3;
-    CANTransceiverMode transceiver_mode = 4;
-    uint32 tq_seg_1 = 5;
-    uint32 tq_seg_2 = 6;
-    uint32 tq_prop = 7;
-    uint32 tq_sync = 8;
-    uint32 brp = 9;
-    bool auto_baud = 10;
-    SWCANAutoswitchMode auto_switch_mode = 11;
+enum DeviceSettingsCANMode {
+    CAN_MODE_NORMAL = 0;
+    CAN_MODE_ICS_DISABLE = 1;
+    CAN_MODE_LOOPBACK = 2;
+    CAN_MODE_LISTEN_ONLY = 3;
+    CAN_MODE_LISTEN_ALL = 4;
+    CAN_MODE_FD_DISABLED = 5;
+    CAN_MODE_FD_ENABLED = 6;
+    CAN_MODE_FD_BRS_ENABLED = 7;
+    CAN_MODE_FD_ENABLED_ISO = 8;
+    CAN_MODE_FD_BRS_ENABLED_IS = 9;
 }
 
-enum CANSetBaudrateType {
+enum DeviceSettingsCANSetBaudrateType {
     CAN_SET_BAUDRATE_AUTO = 0;
     CAN_SET_BAUDRATE_TQ = 1;
 }
 
-enum CANBaudrate {
+enum DeviceSettingsCANBaudrate {
     CAN_BAUD_BPS20 = 0;
     CAN_BAUD_BPS33 = 1;
     CAN_BAUD_BPS50 = 2;
@@ -70,16 +67,8 @@ enum CANBaudrate {
     CAN_BAUD_BPS10000 = 17;
 }
 
-enum CANMode {
-    CAN_MODE_NORMAL = 0;
-    CAN_MODE_icsDISABLE = 1;
-    CAN_MODE_LOOPBACK = 2;
-    CAN_MODE_LISTEN_ONLY = 3;
-    CAN_MODE_LISTEN_ALL = 7;
-    CAN_MODE_DEFAULT_NORMAL = 0x80;
-}
 
-enum CANTransceiverMode {
+enum DeviceSettingsCANTransceiverMode {
     CAN_TRANS_AUTO = 0;
     CAN_TRANS_ENABLED = 1;
     CAN_TRANS_DISABLED = 2;
@@ -87,21 +76,7 @@ enum CANTransceiverMode {
     CAN_TRANS_HIGH_SPEED = 4;
 }
 
-enum CANFDMode {
-    CANFD_DISABLED = 0;
-    CANFD_ENABLED = 1;
-    CANFD_BRS_ENABLED = 2;
-    CANFD_ENABLED_ISO = 3;
-    CANFD_BRS_ENABLED_IS = 4;
-}
-
-enum CANNetworkType {
-    CAN_TYPE_DWCAN = 0;
-    CAN_TYPE_LSFTCAN = 1;
-    CAN_TYPE_SWCAN = 2;
-}
-
-enum SWCANAutoswitchMode {
+enum DeviceSettingsSWCANAutoswitchMode {
     SWCAN_AUTOSWITCH_DISABLED = 0;
     SWCAN_AUTOSWITCH_NO_RESISTOR = 1;
     SWCAN_AUTOSWITCH_WITH_RESISTOR = 2;
@@ -109,10 +84,10 @@ enum SWCANAutoswitchMode {
 };
 
 message DeviceSettingsCANSleepId {
-    CANSleepingFlags flags = 1;
+    DeviceSettingsCANSleepFlags flags = 1;
     uint32 id = 2;
 }
 
-message CANSleepingFlags {
+message DeviceSettingsCANSleepFlags {
     bool extended = 1;
 }

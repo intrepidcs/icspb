@@ -50,9 +50,9 @@ message DeviceSettings {
 }
 
 message DeviceSettingsCANGroup {
-    repeated DeviceSettingsCAN can = 1;
-    repeated DeviceSettingsCANFD fd = 2;
-    repeated DeviceSettingsSWCAN sw = 3;
+    repeated DeviceSettingsCAN classic = 1;
+    repeated DeviceSettingsCAN fd = 2;
+    repeated DeviceSettingsCAN sw = 3;
     repeated DeviceSettingsCAN lsft = 4;
     DeviceSettingsCANSleepId sleep_id = 5;
 }

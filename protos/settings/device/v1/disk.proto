@@ -5,12 +5,12 @@ package settings.device.v1;
 option (nanopb_fileopt).long_names = false;
 
 message DeviceSettingsDisk {
-    DiskLayout layout = 1;
-    DiskFormat format = 2;
+    DeviceSettingsDiskLayout layout = 1;
+    DeviceSettingsDiskFormat format = 2;
     uint32 enables_mask = 3; // mask of enabled disks in this layout
 }
 
-enum DiskLayout {
+enum DeviceSettingsDiskLayout {
     DISK_LAYOUT_SPANNED = 0;
     DISK_LAYOUT_RAID0 = 1;
     DISK_LAYOUT_RAID1 = 2;
@@ -18,7 +18,7 @@ enum DiskLayout {
     DISK_LAYOUT_INDIVIDUAL = 4;
 }
 
-enum DiskFormat {
+enum DeviceSettingsDiskFormat {
     DISK_FORMAT_UNKNOWN = 0;
     DISK_FORMAT_FAT32 = 1;
     DISK_FORMAT_EXFAT = 2;

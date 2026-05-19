@@ -5,22 +5,22 @@ package settings.device.v1;
 option (nanopb_fileopt).long_names = false;
 
 message DeviceSettingsSPIPort {
-    SPIPortState state = 1;
-    SPIPortType type = 2;
-    SPIPortMode mode = 3;
+    DeviceSettingsSPIPortState state = 1;
+    DeviceSettingsSPIPortType type = 2;
+    DeviceSettingsSPIPortMode mode = 3;
 }
 
-enum SPIPortState {
+enum DeviceSettingsSPIPortState {
     SPI_PORT_ONBOARD = 0;
     SPI_PORT_EXTERNAL = 1;
 }
 
-enum SPIPortType {
+enum DeviceSettingsSPIPortType {
     SPI_TYPE_WIL = 0;
     SPI_TYPE_RAW = 1;
 }
 
-enum SPIPortMode {
+enum DeviceSettingsSPIPortMode {
     SPI_MODE_MASTER = 0;
     SPI_MODE_SLAVE = 1;
     SPI_MODE_PMS_EMULATION = 2;

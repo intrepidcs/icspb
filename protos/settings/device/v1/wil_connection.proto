@@ -3,24 +3,19 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsWILConnection {
-    WILConnectionFlags flags = 1;
-    uint32 using_port_a = 2;
-    uint32 using_port_b = 3;
-    WILFaultServicingSettings fault_servicing_config = 4;
-    WILNetworkDataCaptureSettings network_data_capture_config = 5;
-    uint32 sensor_buffer_size = 6;
+    DeviceSettingsWILConnectionFlags flags = 1;
+    DeviceSettingsWILConnectionFaultServicing fault_servicing_config = 2;
+    uint32 sensor_buffer_size = 3;
 }
 
-message WILConnectionFlags {
+message DeviceSettingsWILConnectionFlags {
     bool attempt_connect = 1;
+    bool using_port_a = 2;
+    bool using_port_b = 3;
+    bool enable_fault_servicing = 4;
+    bool enable_network_data_capture = 5;
 }
 
-message WILFaultServicingSettings {
+message DeviceSettingsWILConnectionFaultServicing {
     uint32 wbms_device_id = 1;
-    bool enabled = 2;
-}
-
-message WILNetworkDataCaptureSettings
-{
-    bool enabled = 1;
 }

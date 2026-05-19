@@ -7,29 +7,28 @@ option (nanopb_fileopt).long_names = false;
 import "settings/common/v1/types.proto";
 
 message DeviceSettingsEthernet {
-    Flags flags = 1;
-    Speed speed = 2;
-    Mode mode = 3;
-    Duplex duplex = 4;
+    DeviceSettingsEthernetFlags flags = 1;
+    DeviceSettingsEthernetSpeed speed = 2;
+    DeviceSettingsEthernetMode mode = 3;
+    DeviceSettingsEthernetDuplex duplex = 4;
     bool an = 5;
-    SystemSpeed system_speed = 6;
-    IPSettings ip = 7;
-    AutomotiveEthernetSettings ae = 8;
-    TapSettings tap = 9;
-    MACSpoofingSettings mac_spoofing = 10;
-    MiscSettings misc = 11;
+    DeviceSettingsEthernetSystemSpeed system_speed = 6;
+    DeviceSettingsEthernetIP ip = 7;
+    DeviceSettingsEthernetAutomotive ae = 8;
+    DeviceSettingsEthernetTap tap = 9;
+    DeviceSettingsEthernetMACSpoofing mac_spoofing = 10;
+    DeviceSettingsEthernetMisc misc = 11;
 }
 
-message Flags {
+message DeviceSettingsEthernetFlags {
     bool enable_ics_device_hosting = 1;
     bool config_not_allowed = 2;
     bool enable_macsec = 3;
     bool enable_preemption = 4;
-    bool enable_report_link_quality = 5;
     bool com_in_use = 6;
 }
 
-enum Speed {
+enum DeviceSettingsEthernetSpeed {
     ETH_SPEED_10 = 0;
     ETH_SPEED_100 = 1;
     ETH_SPEED_1000 = 2;
@@ -38,19 +37,19 @@ enum Speed {
     ETH_SPEED_10000 = 5;
 }
 
-enum Mode {
+enum DeviceSettingsEthernetMode {
     ETH_MODE_NONE = 0;
     ETH_MODE_MASTER = 1;
     ETH_MODE_SLAVE = 2;
     ETH_MODE_AUTO = 3;
 }
 
-enum Duplex {
+enum DeviceSettingsEthernetDuplex {
     ETH_HALF_DUPLEX = 0;
     ETH_FULL_DUPLEX = 1;
 }
 
-enum SystemSpeed {
+enum DeviceSettingsEthernetSystemSpeed {
     ETH_SYS_SPEED_AUTO = 0;
     ETH_SYS_SPEED_2500_BASEX = 1;
     ETH_SYS_SPEED_2P5G_BASEX = 2;
@@ -66,50 +65,51 @@ enum SystemSpeed {
 }
 
 // IP settings
-message IPSettings {
-    IPFlags flags = 4;
+message DeviceSettingsEthernetIP {
+    DeviceSettingsEthernetIPFlags flags = 4;
     uint32 ip_addr = 1;
     uint32 netmask = 2;
     uint32 gateway = 3;
 }
 
-message IPFlags {
+message DeviceSettingsEthernetIPFlags {
     bool enable_tcp_ip = 1;
     bool enable_rtsp_server = 2;
-    bool ip_config_not_allowed = 3;
+    bool allow_ip_config = 3;
     bool enable_static_port_for_tcp_comm = 4;
 }
 
-message AutomotiveEthernetSettings {
+// Automotive Ethernet settings
+message DeviceSettingsEthernetAutomotive {
     // generates anonymous C union
     option (nanopb_msgopt).anonymous_oneof = true;
     oneof standard {
-        T1Ethernet t1 = 1;
-        T1SSettings t1s = 2;
-        T1LSettings t1l = 3;
+        DeviceSettingsEthernetT1 t1 = 1;
+        DeviceSettingsEthernetT1S t1s = 2;
+        DeviceSettingsEthernetT1L t1l = 3;
     }
 }
 
 // T1 settings
-message T1Ethernet {
-    T1Mode mode = 1;
-    T1Polarity polarity = 2;
+message DeviceSettingsEthernetT1 {
+    DeviceSettingsEthernetT1Mode mode = 1;
+    DeviceSettingsEthernetT1Polarity polarity = 2;
 }
 
-enum T1Mode {
+enum DeviceSettingsEthernetT1Mode {
     T1_MODE_NONE = 0;
     T1_MODE_IEEE = 1;
     T1_MODE_LEGACY = 2;
 }
 
-enum T1Polarity {
+enum DeviceSettingsEthernetT1Polarity {
     T1_POLARITY_NORMAL = 0;
     T1_POLARITY_REVERSED = 1;
 }
 
 // T1S settings
-message T1SSettings {
-    T1SFlags flags = 1;
+message DeviceSettingsEthernetT1S {
+    DeviceSettingsEthernetT1SFlags flags = 1;
     uint32 max_burst_count = 2;
     uint32 burst_timer = 3;
     uint32 max_num_nodes = 4;
@@ -117,64 +117,113 @@ message T1SSettings {
     uint32 to_timer = 6;
     uint32 local_id_alternate = 7;
     uint32 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
-    bytes multi_id = 9;
+    bytes multi_id = 9 [(nanopb).max_size = 7];
 }
 
-message T1SFlags {
+message DeviceSettingsEthernetT1SFlags {
     bool enable_plca = 1;
-    bool termination = 2;
-    bool bus_decoding_beacons = 3;
-    bool bus_decoding_all = 4;
+    bool enable_termination = 2;
+    bool enable_decoding_beacons = 3;
+    bool enable_decoding_all = 4;
     bool enable_plca_col_det = 5;
     bool enable_csma_fallback = 6;
-    bool disable_decoding = 7;
+    bool enable_decoding = 7;
 }
 
 // T1L settings
-message T1LSettings {
+message DeviceSettingsEthernetT1L {
     uint32 tx_mode = 1;
 }
 
 // TAP settings
-message TapSettings {
-    TapFlags flags = 1;
+message DeviceSettingsEthernetTap {
+    DeviceSettingsEthernetTapFlags flags = 1;
     uint32 pair = 2;
+    DeviceSettingsEthernetTapType type = 3;
 }
 
-message TapFlags {
+message DeviceSettingsEthernetTapFlags {
     bool enable_switch = 1;
-    bool enable_ptp = 2;
     bool enable_tx_receipt = 3;
     bool enable_tap_to_vspy = 4;
     bool enable_cut_through = 5;
     bool store_and_forward = 6;
-    bool disable_tap_frames_to_host = 7;
+    bool enable_frames_to_host = 7;
     bool show_tx_receipt = 8;
     bool forward_TC10_events = 9;
 }
 
-// MAC spoofing settings
-message MACSpoofingSettings {
-    bool enable_mac_spoofing = 3;
-    common.v1.MacAddr mac_addr_original = 1;
-    common.v1.MacAddr mac_addr_target = 2;
-    MACSpoofingMode mac_spoofing_is_dst_or_src = 4;
+enum DeviceSettingsEthernetTapType {
+	OPETH_FUNC_TAP = 0;
+	OPETH_FUNC_MEDIACONVERTER = 1;
+	OPETH_FUNC_TAP_LOW_LATENCY = 2;
+	OPETH_FUNC_RAW_MEDIA_CONVERTER = 3;
+	OPETH_FUNC_RAW_MEDIA_CONVERTER2 = 4;
+	OPETH_FUNC_RAW_MEDIA_CONVERTER2_LOW_LATENCY = 5;
 }
 
-enum MACSpoofingMode {
+// MAC spoofing settings
+message DeviceSettingsEthernetMACSpoofing {
+    DeviceSettingsEthernetMACSpoofingFlags flags = 1;
+    common.v1.MacAddr mac_addr_original = 2;
+    common.v1.MacAddr mac_addr_target = 3;
+    DeviceSettingsEthernetMACSpoofingMode mac_spoofing_is_dst_or_src = 4;
+}
+
+message DeviceSettingsEthernetMACSpoofingFlags {
+    bool enable = 1;
+}
+
+enum DeviceSettingsEthernetMACSpoofingMode {
     MAC_SPOOF_DST_ADDR = 0;
     MAC_SPOOF_SRC_ADDR = 1;
 };
 
 
 // Ethernet Miscellaneous settings
-message MiscSettings {
-    MiscFlags flags = 1;
-    uint32 compliance_mode = 2;
+message DeviceSettingsEthernetMisc {
+    DeviceSettingsEthernetComplianceTestMode compliance_test_mode = 1;
+    DeviceSettingsEthernetPacketChecker packet_checker = 2;
+    DeviceSettingsEthernetPacketGenerator packet_generator = 3;
 }
 
-message MiscFlags {
-    bool enable_compliance_test_mode = 1;
-    bool enable_packet_checker = 2;
-    bool enable_packet_generator = 3;
+message DeviceSettingsEthernetComplianceTestMode {
+    DeviceSettingsEthernetComplianceTestModeFlags flags = 1;
+    uint32 mode = 2;
+}
+
+message DeviceSettingsEthernetComplianceTestModeFlags {
+    bool enabled = 1;
+}
+
+message DeviceSettingsEthernetPacketChecker {
+    DeviceSettingsEthernetPacketCheckerFlags flags = 1;
+}
+
+message DeviceSettingsEthernetPacketCheckerFlags {
+    bool enabled = 1;
+}
+
+message DeviceSettingsEthernetPacketGenerator {
+    DeviceSettingsEthernetPacketGeneratorFlags flags = 1;
+}
+
+message DeviceSettingsEthernetPacketGeneratorFlags {
+    bool enabled = 1;
+}
+
+// Ethernet 88Q5050switch settings
+message DeviceSettingsEthernet88Q5050 {
+    DeviceSettingsEthernet88Q5050PortSelect port_5 = 1;
+    DeviceSettingsEthernet88Q5050PortSelect port_6 = 2;
+    DeviceSettingsEthernet88Q5050PortSelect port_7 = 3;
+    DeviceSettingsEthernet88Q5050PortSelect port_8 = 4;
+}
+
+enum DeviceSettingsEthernet88Q5050PortSelect {
+    SWITCH_88Q5050_PORT_SELECT_100BASE_T1 = 0;
+    SWITCH_88Q5050_PORT_SELECT_100BASE_TX = 1;
+    SWITCH_88Q5050_PORT_SELECT_xMII = 2;
+    SWITCH_88Q5050_PORT_SELECT_GMII = 3;
+    SWITCH_88Q5050_PORT_SELECT_SGMII = 4;
 }

@@ -98,29 +98,29 @@ message DeviceSettingsNetworkEnablesFlexRay {
 }
 
 message DeviceSettingsNetworkEnablesEthernet {
-    bool ETHERNET_DAQ = 1;
-    bool ETHERNET_01 = 2;
-    bool ETHERNET_02 = 3;
-    bool ETHERNET_03 = 4;
+    bool ETH_DAQ = 1;
+    bool ETH_01 = 2;
+    bool ETH_02 = 3;
+    bool ETH_03 = 4;
 }
 
 message DeviceSettingsNetworkEnablesAEEthernet {
-    bool AE_ETH_01 = 5;
-    bool AE_ETH_02 = 6;
-    bool AE_ETH_03 = 7;
-    bool AE_ETH_04 = 8;
-    bool AE_ETH_05 = 9;
-    bool AE_ETH_06 = 10;
-    bool AE_ETH_07 = 11;
-    bool AE_ETH_08 = 12;
-    bool AE_ETH_09 = 13;
-    bool AE_ETH_10 = 14;
-    bool AE_ETH_11 = 15;
-    bool AE_ETH_12 = 16;
-    bool AE_ETH_13 = 17;
-    bool AE_ETH_14 = 18;
-    bool AE_ETH_15 = 19;
-    bool AE_ETH_16 = 20;
+    bool AE_01 = 5;
+    bool AE_02 = 6;
+    bool AE_03 = 7;
+    bool AE_04 = 8;
+    bool AE_05 = 9;
+    bool AE_06 = 10;
+    bool AE_07 = 11;
+    bool AE_08 = 12;
+    bool AE_09 = 13;
+    bool AE_10 = 14;
+    bool AE_11 = 15;
+    bool AE_12 = 16;
+    bool AE_13 = 17;
+    bool AE_14 = 18;
+    bool AE_15 = 19;
+    bool AE_16 = 20;
 }
 
 message DeviceSettingsNetworkEnablesI2C {

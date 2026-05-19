@@ -4,9 +4,16 @@ package settings.device.v1;
 
 message DeviceSettingsWBMSGateway {
     WBMSFlags flags = 1;
-    uint32 network = 2;
+    DeviceSettingsWBMSGatewayNetwork network = 2;
 }
 
 message WBMSFlags {
     bool enable_canfd = 1;
+}
+
+enum DeviceSettingsWBMSGatewayNetwork {
+    WBMS_GATEWAY_NETWORK_NONE = 0;
+    WBMS_GATEWAY_NETWORK_DWCAN_01 = 1;
+    WBMS_GATEWAY_NETWORK_DWCAN_02 = 2;
+    WBMS_GATEWAY_NETWORK_UDP_MULTICAST = 3;
 }

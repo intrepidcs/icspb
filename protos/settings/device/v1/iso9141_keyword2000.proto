@@ -3,18 +3,21 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsISO9141Keyword2000 {
-    uint32 baudrate = 1;
-    uint32 spbrg = 2;
-    uint32 brgh = 3;
-    repeated ISO9141KEYWORD2000InitStep init_steps = 4;
-    uint32 init_step_count = 5;
+    DeviceSettingsISO9141Keyword2000Flags flags = 1;
+    uint32 baudrate = 2;
+    uint32 spbrg = 3;
+    uint32 brgh = 4;
+    repeated DeviceSettingsISO9141Keyword2000InitStep init_steps = 5 [(nanopb).max_count = 16];
     uint32 p2_500us = 6;
     uint32 p3_500us = 7;
     uint32 p4_500us = 8;
-    bool chksum_enabled = 9;
 }
 
-message ISO9141KEYWORD2000InitStep {
+message DeviceSettingsISO9141Keyword2000Flags {
+    bool enable_checksum = 1;
+}
+
+message DeviceSettingsISO9141Keyword2000InitStep {
     uint32 time_500us = 1;
     uint32 k = 2;
     uint32 l = 3;

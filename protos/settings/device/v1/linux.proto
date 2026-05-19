@@ -5,12 +5,16 @@ package settings.device.v1;
 option (nanopb_fileopt).long_names = false;
 
 message DeviceSettingsLinux {
-    bool allow_boot = 1;
-    bool use_external_wifi_antenna = 2;
-    LinuxEthConfigPort port = 3;
+    DeviceSettingsLinuxFlags flags = 1;
+    DeviceSettingsLinuxConfigPort port = 2;
 }
 
-enum LinuxEthConfigPort {
+message DeviceSettingsLinuxFlags {
+    bool allow_boot = 1;
+    bool use_external_wifi_antenna = 2;
+}
+
+enum DeviceSettingsLinuxConfigPort {
     LINUX_CONFIG_PORT_NONE = 0;
     LINUX_CONFIG_PORT_ETH_01 = 1;
     LINUX_CONFIG_PORT_ETH_02 = 2;

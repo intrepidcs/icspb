@@ -3,5 +3,5 @@ syntax = "proto3";
 package settings.device.v1;
 
 message DeviceSettingsMSAOverride {
-    bytes transceiver_code = 1; 
+    bytes transceiver_code = 1 [(nanopb).max_size = 8, (nanopb).fixed_count = true]; 
 }

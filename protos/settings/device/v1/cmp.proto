@@ -5,27 +5,26 @@ package settings.device.v1;
 import "settings/common/v1/types.proto";
 import "settings/device/v1/network_enables.proto";
 
+// CMP stream settings
 message DeviceSettingsCMPStream {
-    CMPStreamFlags flags = 1;
+    DeviceSettingsCMPStreamFlags flags = 1;
     uint32 eth_module = 2;
 	uint32 stream_id = 3;
 	common.v1.MacAddr dst_mac = 4;
 	DeviceSettingsNetworkEnables network_enables = 5;
 }
 
-message CMPStreamFlags {
-    uint32 enable_stream = 1;
-    uint32 enable_control = 2;
-    uint32 spare = 3;
+message DeviceSettingsCMPStreamFlags {
+    bool enable = 1;
+    bool enable_control = 2;
 }
 
+// CMP global settings
 message DeviceSettingsCMPGlobal{
-    CMPGlobalFlags flags = 1;
-    uint32 sparebits = 2;
-    uint32 device_id = 3;
+    DeviceSettingsCMPGlobalFlags flags = 1;
+    uint32 device_id = 2;
 }
 
-message CMPGlobalFlags {
-    uint32 enable = 1;
-    uint32 spare = 2;
+message DeviceSettingsCMPGlobalFlags {
+    bool enable = 1;
 }

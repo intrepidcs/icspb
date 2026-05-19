@@ -2,9 +2,13 @@ syntax = "proto3";
 
 package settings.device.v1;
 
-message DeviceSettingsTimesyncICSHardware {
+message DeviceSettingsTimesyncICS {
+	DeviceSettingsTimesyncICSFlags flags = 1;
+	uint32 master_network = 2;
+	uint32 slave_network = 3;
+}
+
+message DeviceSettingsTimesyncICSFlags {
 	bool enable_master = 1;
 	bool enable_slave = 2;
-	uint32 master_network = 3;
-	uint32 slave_network = 4;
 }
