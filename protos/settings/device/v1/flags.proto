@@ -2,6 +2,10 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+import "nanopb.proto";
+
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
+
 message DeviceSettingsFlags {
     bool enable_bus_messages_to_android = 1;
     bool disable_usb_check_on_boot = 2;

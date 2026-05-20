@@ -2,7 +2,10 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+import "nanopb.proto";
+
 option (nanopb_fileopt).long_names = false;
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
 message DeviceSettingsDisk {
     DeviceSettingsDiskLayout layout = 1;

@@ -2,6 +2,10 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+import "nanopb.proto";
+
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
+
 message DeviceSettingsMSAOverride {
-    bytes transceiver_code = 1 [(nanopb).max_size = 8, (nanopb).fixed_count = true]; 
+    bytes transceiver_code = 1 [(nanopb).max_size = 8, (nanopb).fixed_length = true]; 
 }

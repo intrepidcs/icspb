@@ -2,6 +2,10 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+import "nanopb.proto";
+
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
+
 message DeviceSettingsWBMSGateway {
     WBMSFlags flags = 1;
     DeviceSettingsWBMSGatewayNetwork network = 2;

@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+import "nanopb.proto";
 import "settings/device/v1/flags.proto";
 import "settings/device/v1/network_enables.proto";
 import "settings/device/v1/a2b.proto";
@@ -24,6 +25,8 @@ import "settings/device/v1/wbms_gateway.proto";
 import "settings/device/v1/spi_port.proto";
 import "settings/device/v1/wil_connection.proto";
 
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
+
 message DeviceSettings {
     DeviceSettingsFlags flags = 1;
     DeviceSettingsNetworkEnables network_enables = 2;
@@ -35,7 +38,7 @@ message DeviceSettings {
     DeviceSettingsLINGroup lin = 8;
     DeviceSettingsLinux fire3_linux = 9;
     DeviceSettingsSerdesGroup serdes = 10;
-    DeviceSettingsTimesyncICSHardware time_sync = 11;
+    DeviceSettingsTimesyncICS time_sync = 11;
     repeated DeviceSettingsTextAPI text_api = 12;
     DeviceSettingsLogger logger = 13;
     DeviceSettingsGPTP gptp = 14;

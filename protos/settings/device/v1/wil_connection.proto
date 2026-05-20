@@ -2,6 +2,10 @@ syntax = "proto3";
 
 package settings.device.v1;
 
+import "nanopb.proto";
+
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
+
 message DeviceSettingsWILConnection {
     DeviceSettingsWILConnectionFlags flags = 1;
     DeviceSettingsWILConnectionFaultServicing fault_servicing_config = 2;

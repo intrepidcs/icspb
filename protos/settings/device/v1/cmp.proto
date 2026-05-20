@@ -4,6 +4,9 @@ package settings.device.v1;
 
 import "settings/common/v1/types.proto";
 import "settings/device/v1/network_enables.proto";
+import "nanopb.proto";
+
+option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
 // CMP stream settings
 message DeviceSettingsCMPStream {
