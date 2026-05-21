@@ -14,17 +14,17 @@ message DeviceSettingsSPIPort {
 }
 
 enum DeviceSettingsSPIPortState {
-    SPI_PORT_ONBOARD = 0;
-    SPI_PORT_EXTERNAL = 1;
+    DS_SPI_PORT_ONBOARD = 0;
+    DS_SPI_PORT_EXTERNAL = 1;
 }
 
 enum DeviceSettingsSPIPortType {
-    SPI_TYPE_WIL = 0;
-    SPI_TYPE_RAW = 1;
+    DS_SPI_TYPE_WIL = 0;
+    DS_SPI_TYPE_RAW = 1;
 }
 
 enum DeviceSettingsSPIPortMode {
-    SPI_MODE_MASTER = 0;
-    SPI_MODE_SLAVE = 1;
-    SPI_MODE_PMS_EMULATION = 2;
+    DS_SPI_MODE_MASTER = 0;
+    DS_SPI_MODE_SLAVE = 1;
+    DS_SPI_MODE_PMS_EMULATION = 2;
 }

@@ -21,8 +21,8 @@ message DeviceSettingsLINFlags {
 }
 
 enum DeviceSettingsLINMode {
-	LIN_MODE_SLEEP = 0;
-	LIN_MODE_SLOW = 1;
-	LIN_MODE_NORMAL = 2;
-	LIN_MODE_FAST = 3;
+	DS_LIN_MODE_SLEEP = 0;
+	DS_LIN_MODE_SLOW = 1;
+	DS_LIN_MODE_NORMAL = 2;
+	DS_LIN_MODE_FAST = 3;
 }

@@ -28,118 +28,118 @@ message DeviceSettingsSerdesCamCamFlags {
 }
 
 enum DeviceSettingsSerdesCamMode {
-	SERDESCAM_MODE_TAP_REPEATER = 0;
-	SERDESCAM_MODE_SPLITTER = 1;
-	SERDESCAM_MODE_LOG_ONLY = 2;
-	SERDESCAM_MODE_CUSTOM = 3;
+	DS_SERDESCAM_MODE_TAP_REPEATER = 0;
+	DS_SERDESCAM_MODE_SPLITTER = 1;
+	DS_SERDESCAM_MODE_LOG_ONLY = 2;
+	DS_SERDESCAM_MODE_CUSTOM = 3;
 }
 
 enum DeviceSettingsSerdesCamPixelBitPos {
-	SERDESCAM_PIXEL_BIT_POS_0 = 0;
-	SERDESCAM_PIXEL_BIT_POS_1 = 1;
-	SERDESCAM_PIXEL_BIT_POS_2 = 2;
-	SERDESCAM_PIXEL_BIT_POS_3 = 3;
+	DS_SERDESCAM_PIXEL_BIT_POS_0 = 0;
+	DS_SERDESCAM_PIXEL_BIT_POS_1 = 1;
+	DS_SERDESCAM_PIXEL_BIT_POS_2 = 2;
+	DS_SERDESCAM_PIXEL_BIT_POS_3 = 3;
 }
 
 enum DeviceSettingsSerdesCamVideoFormat {
-	SERDESCAM_VIDEO_FORMAT_UYVY_422_8 = 0; // packed YUV 4:2:2, 16bpp, Cb Y0 Cr Y1
-	SERDESCAM_VIDEO_FORMAT_YUYV_422_8 = 1; // packed YUV 4:2:2, 16bpp, Y0 Cb Y1 Cr
-	SERDESCAM_VIDEO_FORMAT_YVYU_422_8 = 2; // packed YUV 4:2:2, 16bpp, Y0 Cr Y1 Cb
-	SERDESCAM_VIDEO_FORMAT_VYUY_422_8 = 3; // packed YUV 4:2:2, 16bpp, Cr Y0 Cb Y1
-	SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_8 = 4;
-	SERDESCAM_VIDEO_FORMAT_RAW_8 = 5; // e.g. bayer 8 bit, gray 8 bit
-	SERDESCAM_VIDEO_FORMAT_RAW_10 = 6; // e.g. bayer 10 bit, gray 10 bit
-	SERDESCAM_VIDEO_FORMAT_RAW_12 = 7; // e.g. bayer 12 bit, gray 12 bit
-	SERDESCAM_VIDEO_FORMAT_RAW_16 = 8; // e.g. planar YUV 4:2:2, 16bpp, 8 bit samples
-	SERDESCAM_VIDEO_FORMAT_RAW_20 = 9; // e.g. planar YUV 4:2:2, 20bpp, 10 bit samples
-	SERDESCAM_VIDEO_FORMAT_RAW_24 = 10; // e.g. packed RGB 8:8:8 24bpp, 8 bit samples
-	SERDESCAM_VIDEO_FORMAT_RAW_30 = 11; // e.g. planar YUV 4:4:4, 30bpp, 10 bit samples
-	SERDESCAM_VIDEO_FORMAT_RAW_32 = 12; // e.g. packed ARGB 8:8:8:8, 32bpp, 8 bit samples
-	SERDESCAM_VIDEO_FORMAT_RAW_36 = 13;
-	SERDESCAM_VIDEO_FORMAT_RGB888 = 14; // packed RGB 8:8:8, 24bpp, RGBRGB...
-	SERDESCAM_VIDEO_FORMAT_UYVY_422_10LE_PACKED = 15; // packed YUV 4:2:2, 20bpp, Cb Y0 Cr Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_YUYV_422_10LE_PACKED = 16; // packed YUV 4:2:2, 20bpp, Y0 Cb Y1 Cr, FOURCC Y210 bitpacked
-	SERDESCAM_VIDEO_FORMAT_YVYU_422_10LE_PACKED = 17; // packed YUV 4:2:2, 20bpp, Y0 Cr Y1 Cb, bitpacked
-	SERDESCAM_VIDEO_FORMAT_VYUY_422_10LE_PACKED = 18; // packed YUV 4:2:2, 20bpp, Cr Y0 Cb Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_10LE_PACKED = 19; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_12LE_PACKED = 20; // 12-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_16LE = 21; // 16-bit samples little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_16BE = 22; // 16-bit samples big endian
-	SERDESCAM_VIDEO_FORMAT_JPEG = 23;
-	SERDESCAM_VIDEO_FORMAT_UYVY_422_12LE_PACKED = 24; // packed YUV 4:2:2, 24bpp, Cb Y0 Cr Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_YUYV_422_12LE_PACKED = 25; // packed YUV 4:2:2, 24bpp, Y0 Cb Y1 Cr, bitpacked
-	SERDESCAM_VIDEO_FORMAT_YVYU_422_12LE_PACKED = 26; // packed YUV 4:2:2, 24bpp, Y0 Cr Y1 Cb, bitpacked
-	SERDESCAM_VIDEO_FORMAT_VYUY_422_12LE_PACKED = 27; // packed YUV 4:2:2, 24bpp, Cr Y0 Cb Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_YUV422_10LE_PLANAR = 28; // planar YUV 4:2:2, 20bpp, (1 Cr & Cb sample per 2x1 Y samples), little-endian
-	SERDESCAM_VIDEO_FORMAT_YUV422_16LE_PLANAR = 29; // planar YUV 4:2:2, 32bpp, (1 Cr & Cb sample per 2x1 Y samples), little-endian
-	SERDESCAM_VIDEO_FORMAT_RGB565 = 30; // packed RGB 5:6:5, 16bpp, RGBRGB...
-	SERDESCAM_VIDEO_FORMAT_RGB666 = 31; // packed RGB 6:6:6, 18bpp, RGBRGB...
-	SERDESCAM_VIDEO_FORMAT_RAW_11x2 = 32;
-	SERDESCAM_VIDEO_FORMAT_RAW_12x2 = 33;
-	SERDESCAM_VIDEO_FORMAT_RAW_14 = 34;
+	DS_SERDESCAM_VIDEO_FORMAT_UYVY_422_8 = 0; // packed YUV 4:2:2, 16bpp, Cb Y0 Cr Y1
+	DS_SERDESCAM_VIDEO_FORMAT_YUYV_422_8 = 1; // packed YUV 4:2:2, 16bpp, Y0 Cb Y1 Cr
+	DS_SERDESCAM_VIDEO_FORMAT_YVYU_422_8 = 2; // packed YUV 4:2:2, 16bpp, Y0 Cr Y1 Cb
+	DS_SERDESCAM_VIDEO_FORMAT_VYUY_422_8 = 3; // packed YUV 4:2:2, 16bpp, Cr Y0 Cb Y1
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_8 = 4;
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_8 = 5; // e.g. bayer 8 bit, gray 8 bit
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_10 = 6; // e.g. bayer 10 bit, gray 10 bit
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_12 = 7; // e.g. bayer 12 bit, gray 12 bit
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_16 = 8; // e.g. planar YUV 4:2:2, 16bpp, 8 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_20 = 9; // e.g. planar YUV 4:2:2, 20bpp, 10 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_24 = 10; // e.g. packed RGB 8:8:8 24bpp, 8 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_30 = 11; // e.g. planar YUV 4:4:4, 30bpp, 10 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_32 = 12; // e.g. packed ARGB 8:8:8:8, 32bpp, 8 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_36 = 13;
+	DS_SERDESCAM_VIDEO_FORMAT_RGB888 = 14; // packed RGB 8:8:8, 24bpp, RGBRGB...
+	DS_SERDESCAM_VIDEO_FORMAT_UYVY_422_10LE_PACKED = 15; // packed YUV 4:2:2, 20bpp, Cb Y0 Cr Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_YUYV_422_10LE_PACKED = 16; // packed YUV 4:2:2, 20bpp, Y0 Cb Y1 Cr, FOURCC Y210 bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_YVYU_422_10LE_PACKED = 17; // packed YUV 4:2:2, 20bpp, Y0 Cr Y1 Cb, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_VYUY_422_10LE_PACKED = 18; // packed YUV 4:2:2, 20bpp, Cr Y0 Cb Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_10LE_PACKED = 19; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_12LE_PACKED = 20; // 12-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_16LE = 21; // 16-bit samples little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_BGGR_16BE = 22; // 16-bit samples big endian
+	DS_SERDESCAM_VIDEO_FORMAT_JPEG = 23;
+	DS_SERDESCAM_VIDEO_FORMAT_UYVY_422_12LE_PACKED = 24; // packed YUV 4:2:2, 24bpp, Cb Y0 Cr Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_YUYV_422_12LE_PACKED = 25; // packed YUV 4:2:2, 24bpp, Y0 Cb Y1 Cr, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_YVYU_422_12LE_PACKED = 26; // packed YUV 4:2:2, 24bpp, Y0 Cr Y1 Cb, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_VYUY_422_12LE_PACKED = 27; // packed YUV 4:2:2, 24bpp, Cr Y0 Cb Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_YUV422_10LE_PLANAR = 28; // planar YUV 4:2:2, 20bpp, (1 Cr & Cb sample per 2x1 Y samples), little-endian
+	DS_SERDESCAM_VIDEO_FORMAT_YUV422_16LE_PLANAR = 29; // planar YUV 4:2:2, 32bpp, (1 Cr & Cb sample per 2x1 Y samples), little-endian
+	DS_SERDESCAM_VIDEO_FORMAT_RGB565 = 30; // packed RGB 5:6:5, 16bpp, RGBRGB...
+	DS_SERDESCAM_VIDEO_FORMAT_RGB666 = 31; // packed RGB 6:6:6, 18bpp, RGBRGB...
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_11x2 = 32;
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_12x2 = 33;
+	DS_SERDESCAM_VIDEO_FORMAT_RAW_14 = 34;
 	// NOTE: CSI2 formats are only used internal to VSPY
 	// Firmware should flag video as CSI2 source types
 	// Vspy will then convert formats into the proper CSI2 version
-	SERDESCAM_VIDEO_FORMAT_CSI2_UYVY_422_8 = 35; // packed YUV 4:2:2, 16bpp, Cb Y0 Cr Y1
-	SERDESCAM_VIDEO_FORMAT_CSI2_YUYV_422_8 = 36; // packed YUV 4:2:2, 16bpp, Y0 Cb Y1 Cr
-	SERDESCAM_VIDEO_FORMAT_CSI2_YVYU_422_8 = 37; // packed YUV 4:2:2, 16bpp, Y0 Cr Y1 Cb
-	SERDESCAM_VIDEO_FORMAT_CSI2_VYUY_422_8 = 38; // packed YUV 4:2:2, 16bpp, Cr Y0 Cb Y1
-	SERDESCAM_VIDEO_FORMAT_CSI2_UYVY_422_10LE_PACKED = 39; // packed YUV 4:2:2, 20bpp, Cb Y0 Cr Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_YUYV_422_10LE_PACKED = 40; // packed YUV 4:2:2, 20bpp, Y0 Cb Y1 Cr, FOURCC Y210 bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_YVYU_422_10LE_PACKED = 41; // packed YUV 4:2:2, 20bpp, Y0 Cr Y1 Cb, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_VYUY_422_10LE_PACKED = 42; // packed YUV 4:2:2, 20bpp, Cr Y0 Cb Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_UYVY_422_12LE_PACKED = 43; // packed YUV 4:2:2, 24bpp, Cb Y0 Cr Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_YUYV_422_12LE_PACKED = 44; // packed YUV 4:2:2, 24bpp, Y0 Cb Y1 Cr, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_YVYU_422_12LE_PACKED = 45; // packed YUV 4:2:2, 24bpp, Y0 Cr Y1 Cb, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_VYUY_422_12LE_PACKED = 46; // packed YUV 4:2:2, 24bpp, Cr Y0 Cb Y1, bitpacked
-	SERDESCAM_VIDEO_FORMAT_CSI2_RGB565 = 47; // packed RGB 5:6:5, 16bpp, BGRBGR...
-	SERDESCAM_VIDEO_FORMAT_CSI2_RGB666 = 48; // packed RGB 6:6:6, 18bpp, BGRBGR...
-	SERDESCAM_VIDEO_FORMAT_CSI2_RGB888 = 49; // packed RGB 8:8:8, 24bpp, BGRBGR...
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_BGGR_8 = 50;
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_BGGR_10LE_PACKED = 51; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_BGGR_12LE_PACKED = 52; // 12-bit samples bitpacked into 24-bits little endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_8 = 53; // e.g. bayer 8 bit, gray 8 bit
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_10 = 54; // e.g. bayer 10 bit, gray 10 bit
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_11x2 = 55;
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_12 = 56;
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_12x2 = 57;
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_14 = 58;
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_16 = 59; // e.g. planar YUV 4:2:2, 16bpp, 8 bit samples
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_20 = 60; // e.g. planar YUV 4:2:2, 20bpp, 10 bit samples
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_24 = 61; // e.g. packed RGB 8:8:8 24bpp, 8 bit samples
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_30 = 62; // e.g. planar YUV 4:4:4, 30bpp, 10 bit samples
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_32 = 63; // e.g. packed ARGB 8:8:8:8, 32bpp, 8 bit samples
-	SERDESCAM_VIDEO_FORMAT_CSI2_RAW_36 = 64;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_UYVY_422_8 = 35; // packed YUV 4:2:2, 16bpp, Cb Y0 Cr Y1
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_YUYV_422_8 = 36; // packed YUV 4:2:2, 16bpp, Y0 Cb Y1 Cr
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_YVYU_422_8 = 37; // packed YUV 4:2:2, 16bpp, Y0 Cr Y1 Cb
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_VYUY_422_8 = 38; // packed YUV 4:2:2, 16bpp, Cr Y0 Cb Y1
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_UYVY_422_10LE_PACKED = 39; // packed YUV 4:2:2, 20bpp, Cb Y0 Cr Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_YUYV_422_10LE_PACKED = 40; // packed YUV 4:2:2, 20bpp, Y0 Cb Y1 Cr, FOURCC Y210 bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_YVYU_422_10LE_PACKED = 41; // packed YUV 4:2:2, 20bpp, Y0 Cr Y1 Cb, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_VYUY_422_10LE_PACKED = 42; // packed YUV 4:2:2, 20bpp, Cr Y0 Cb Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_UYVY_422_12LE_PACKED = 43; // packed YUV 4:2:2, 24bpp, Cb Y0 Cr Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_YUYV_422_12LE_PACKED = 44; // packed YUV 4:2:2, 24bpp, Y0 Cb Y1 Cr, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_YVYU_422_12LE_PACKED = 45; // packed YUV 4:2:2, 24bpp, Y0 Cr Y1 Cb, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_VYUY_422_12LE_PACKED = 46; // packed YUV 4:2:2, 24bpp, Cr Y0 Cb Y1, bitpacked
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RGB565 = 47; // packed RGB 5:6:5, 16bpp, BGRBGR...
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RGB666 = 48; // packed RGB 6:6:6, 18bpp, BGRBGR...
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RGB888 = 49; // packed RGB 8:8:8, 24bpp, BGRBGR...
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_BGGR_8 = 50;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_BGGR_10LE_PACKED = 51; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_BGGR_12LE_PACKED = 52; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_8 = 53; // e.g. bayer 8 bit, gray 8 bit
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_10 = 54; // e.g. bayer 10 bit, gray 10 bit
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_11x2 = 55;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_12 = 56;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_12x2 = 57;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_14 = 58;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_16 = 59; // e.g. planar YUV 4:2:2, 16bpp, 8 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_20 = 60; // e.g. planar YUV 4:2:2, 20bpp, 10 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_24 = 61; // e.g. packed RGB 8:8:8 24bpp, 8 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_30 = 62; // e.g. planar YUV 4:4:4, 30bpp, 10 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_32 = 63; // e.g. packed ARGB 8:8:8:8, 32bpp, 8 bit samples
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_RAW_36 = 64;
 
-	SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_8 = 65;
-	SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_10LE_PACKED = 66; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_12LE_PACKED = 67; // 12-bit samples bitpacked into 24-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_16LE = 68; // 16-bit samples little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_16BE = 69; // 16-bit samples big endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_RGGB_8 = 70;
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_RGGB_10LE_PACKED = 71; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_RGGB_12LE_PACKED = 72; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_8 = 65;
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_10LE_PACKED = 66; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_12LE_PACKED = 67; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_16LE = 68; // 16-bit samples little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_RGGB_16BE = 69; // 16-bit samples big endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_RGGB_8 = 70;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_RGGB_10LE_PACKED = 71; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_RGGB_12LE_PACKED = 72; // 12-bit samples bitpacked into 24-bits little endian
 
-	SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_8 = 73;
-	SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_10LE_PACKED = 74; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_12LE_PACKED = 75; // 12-bit samples bitpacked into 24-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_16LE = 76; // 16-bit samples little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_16BE = 77; // 16-bit samples big endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GBRG_8 = 78;
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GBRG_10LE_PACKED = 79; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GBRG_12LE_PACKED = 80; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_8 = 73;
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_10LE_PACKED = 74; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_12LE_PACKED = 75; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_16LE = 76; // 16-bit samples little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GBRG_16BE = 77; // 16-bit samples big endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GBRG_8 = 78;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GBRG_10LE_PACKED = 79; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GBRG_12LE_PACKED = 80; // 12-bit samples bitpacked into 24-bits little endian
 
-	SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_8 = 81;
-	SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_10LE_PACKED = 82; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_12LE_PACKED = 83; // 12-bit samples bitpacked into 24-bits little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_16LE = 84; // 16-bit samples little endian
-	SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_16BE = 85; // 16-bit samples big endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_8 = 86;
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_10LE_PACKED = 87; // 10-bit samples bitpacked into 40-bits little endian
-	SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_12LE_PACKED = 88; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_8 = 81;
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_10LE_PACKED = 82; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_12LE_PACKED = 83; // 12-bit samples bitpacked into 24-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_16LE = 84; // 16-bit samples little endian
+	DS_SERDESCAM_VIDEO_FORMAT_BAYER_GRBG_16BE = 85; // 16-bit samples big endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_8 = 86;
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_10LE_PACKED = 87; // 10-bit samples bitpacked into 40-bits little endian
+	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_12LE_PACKED = 88; // 12-bit samples bitpacked into 24-bits little endian
 	// NOTE: new entries must be appended to maintain backwards compatibility
 	// insert new entries before this line
-	SERDESCAM_VIDEO_FORMAT_NONE = -1;
+	DS_SERDESCAM_VIDEO_FORMAT_NONE = -1;
 }
 
 // SERDES power control settings
@@ -150,9 +150,9 @@ message DeviceSettingsSerdesPoc {
 }
 
 enum DeviceSettingsSerdesPocMode {
-	SERDESPOC_MODE_DISABLED = 0;
-	SERDESPOC_MODE_SUPPLY = 1;
-	SERDESPOC_MODE_SERIALIZER = 2;
+	DS_SERDESPOC_MODE_DISABLED = 0;
+	DS_SERDESPOC_MODE_SUPPLY = 1;
+	DS_SERDESPOC_MODE_SERIALIZER = 2;
 }
 
 // SERDES generator settings
@@ -168,11 +168,11 @@ message DeviceSettingsSerdesGenFlags {
 }
 
 enum DeviceSettingsSerdesGenModuleID {
-	SERDESGEN_MOD_ID_NONE = 0;
-	SERDESGEN_MOD_ID_FPD3_2x2 = 1;
-	SERDESGEN_MOD_ID_GMSL2_2x2 = 2;
-	SERDESGEN_MOD_ID_GMSL1_4x4 = 3;
-	SERDESGEN_MOD_ID_FPD3_TO_GMSL2_2x2 = 4;
+	DS_SERDESGEN_MOD_ID_NONE = 0;
+	DS_SERDESGEN_MOD_ID_FPD3_2x2 = 1;
+	DS_SERDESGEN_MOD_ID_GMSL2_2x2 = 2;
+	DS_SERDESGEN_MOD_ID_GMSL1_4x4 = 3;
+	DS_SERDESGEN_MOD_ID_FPD3_TO_GMSL2_2x2 = 4;
 	// new modules go above this line
-	SERDESGEN_MOD_ID_UNKNOWN = -1;
+	DS_SERDESGEN_MOD_ID_UNKNOWN = -1;
 }

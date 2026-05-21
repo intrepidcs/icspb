@@ -18,7 +18,7 @@ message DeviceSettingsLinuxFlags {
 }
 
 enum DeviceSettingsLinuxConfigPort {
-    LINUX_CONFIG_PORT_NONE = 0;
-    LINUX_CONFIG_PORT_ETH_01 = 1;
-    LINUX_CONFIG_PORT_ETH_02 = 2;
+    DS_LINUX_CONFIG_PORT_NONE = 0;
+    DS_LINUX_CONFIG_PORT_ETH_01 = 1;
+    DS_LINUX_CONFIG_PORT_ETH_02 = 2;
 }

@@ -14,15 +14,15 @@ message DeviceSettingsDisk {
 }
 
 enum DeviceSettingsDiskLayout {
-    DISK_LAYOUT_SPANNED = 0;
-    DISK_LAYOUT_RAID0 = 1;
-    DISK_LAYOUT_RAID1 = 2;
-    DISK_LAYOUT_RAID5 = 3;
-    DISK_LAYOUT_INDIVIDUAL = 4;
+    DS_DISK_LAYOUT_SPANNED = 0;
+    DS_DISK_LAYOUT_RAID0 = 1;
+    DS_DISK_LAYOUT_RAID1 = 2;
+    DS_DISK_LAYOUT_RAID5 = 3;
+    DS_DISK_LAYOUT_INDIVIDUAL = 4;
 }
 
 enum DeviceSettingsDiskFormat {
-    DISK_FORMAT_UNKNOWN = 0;
-    DISK_FORMAT_FAT32 = 1;
-    DISK_FORMAT_EXFAT = 2;
+    DS_DISK_FORMAT_UNKNOWN = 0;
+    DS_DISK_FORMAT_FAT32 = 1;
+    DS_DISK_FORMAT_EXFAT = 2;
 }

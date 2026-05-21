@@ -15,20 +15,20 @@ message DeviceSettingsA2B {
 }
 
 enum DeviceSettingsA2BTDMMode {
-    A2B_MODE_TDM2 = 0;
-    A2B_MODE_TDM4 = 1;
-    A2B_MODE_TDM8 = 2;
-    A2B_MODE_TDM12 = 3;
-    A2B_MODE_TDM16 = 4;
-    A2B_MODE_TDM20 = 5;
-    A2B_MODE_TDM24 = 6;
-    A2B_MODE_TDM32 = 7;
+    DS_A2B_MODE_TDM2 = 0;
+    DS_A2B_MODE_TDM4 = 1;
+    DS_A2B_MODE_TDM8 = 2;
+    DS_A2B_MODE_TDM12 = 3;
+    DS_A2B_MODE_TDM16 = 4;
+    DS_A2B_MODE_TDM20 = 5;
+    DS_A2B_MODE_TDM24 = 6;
+    DS_A2B_MODE_TDM32 = 7;
 }
 
 enum DeviceSettingsA2BNodeType {
-    A2B_TYPE_MONITOR = 0;
-    A2B_TYPE_MASTER = 1;
-    A2B_TYPE_SLAVE = 2;
+    DS_A2B_TYPE_MONITOR = 0;
+    DS_A2B_TYPE_MASTER = 1;
+    DS_A2B_TYPE_SLAVE = 2;
 }
 
 message DeviceSettingsA2BFlags {

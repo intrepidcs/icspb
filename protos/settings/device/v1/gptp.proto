@@ -21,15 +21,15 @@ message DeviceSettingsGPTPFlags {
 }
 
 enum DeviceSettingsGPTPProfile {
-    GPTP_PROFILE_STANDARD = 0;
-    GPTP_PROFILE_AUTOMOTIVE = 1;
+    DS_GPTP_PROFILE_STANDARD = 0;
+    DS_GPTP_PROFILE_AUTOMOTIVE = 1;
 }
 
 enum DeviceSettingsGPTPRole {
-    RPTP_ROLE_DISABLED = 0;
-    RPTP_ROLE_PASSIVE = 1;
-    RPTP_ROLE_MASTER = 2;
-    RPTP_ROLE_SLAVE = 3;
+    DS_GPTP_ROLE_DISABLED = 0;
+    DS_GPTP_ROLE_PASSIVE = 1;
+    DS_GPTP_ROLE_MASTER = 2;
+    DS_GPTP_ROLE_SLAVE = 3;
 }
 
 message DeviceSettingsGPTPStandard {
