@@ -1,0 +1,16 @@
+DeviceSettings.a2b max_count:2
+DeviceSettingsCANGroup.classic max_count:32
+DeviceSettingsCANGroup.fd max_count:32
+DeviceSettingsCANGroup.sw max_count:2
+DeviceSettingsCANGroup.lsft max_count:2
+DeviceSettings.ethernet max_count:32
+DeviceSettingsLINGroup.iso9141_kwp max_count:16
+DeviceSettingsLINGroup.lin max_count:16
+DeviceSettingsSerdesGroup.cam max_count:4
+DeviceSettingsSerdesGroup.poc max_count:4
+DeviceSettingsSerdesGroup.gen max_count:4
+DeviceSettings.text_api max_count:4
+DeviceSettings.cmp_stream max_count:10
+DeviceSettings.wbms_gateway max_count:2
+DeviceSettings.spi_port max_count:2
+DeviceSettings.wil_connection max_count:2
