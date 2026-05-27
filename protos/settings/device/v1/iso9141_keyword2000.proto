@@ -23,6 +23,6 @@ message DeviceSettingsISO9141Keyword2000Flags {
 
 message DeviceSettingsISO9141Keyword2000InitStep {
     uint32 time_500us = 1;
-    uint32 k = 2;
-    uint32 l = 3;
+    bool k = 2;
+    bool l = 3;
 }

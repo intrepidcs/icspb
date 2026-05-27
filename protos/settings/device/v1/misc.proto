@@ -9,18 +9,13 @@ option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
 message DeviceSettingsMisc {
     int32 iso15765_separation_time_offset = 1;
-    uint32 ain_sample_period = 2;
-    uint32 ain_threshold = 3;
-    uint32 digital_io_threshold_ticks = 4;
-    DeviceSettingsMiscFlexVnetMode flex_mode = 5;
-    uint32 flex_termination = 6;
-    repeated uint32 idle_wakeup_network_enables = 7; // network_enables?
-    repeated uint32 iso_msg_termination = 8; // network enables?
-    repeated uint32 iso_parity = 9; // see lin_parity in zynq_sw, move into KLINE/LIN settings?
-    uint32 misc_io_initial_ddr = 10;
-    uint32 misc_io_initial_latch = 11;
-    uint32 misc_io_on_report_events = 12;
-    uint32 misc_io_report_period = 13;
+    uint32 digital_io_threshold_enable = 2;
+    uint32 digital_io_threshold_ticks = 3;
+    DeviceSettingsMiscFlexVnetMode flex_mode = 4;
+    uint32 flex_termination = 5;
+    repeated uint32 idle_wakeup_network_enables = 6; // network_enables?
+    repeated uint32 iso_msg_termination = 7; // network enables?
+    repeated uint32 iso_parity = 8; // see lin_parity in zynq_sw, move into KLINE/LIN settings?
     uint32 pc_com_mode = 14;
     repeated uint32 selectable_network = 15 [ (nanopb).max_count = 2 ];
     repeated uint32 slave_vnet = 16 [ (nanopb).max_count = 2 ];

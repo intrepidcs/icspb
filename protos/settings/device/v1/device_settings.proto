@@ -36,7 +36,7 @@ message DeviceSettings {
     DeviceSettingsDisk disk = 6;
     repeated DeviceSettingsEthernet ethernet = 7;
     DeviceSettingsLINGroup lin = 8;
-    DeviceSettingsLinux fire3_linux = 9;
+    DeviceSettingsLinux linux = 9;
     DeviceSettingsSerdesGroup serdes = 10;
     DeviceSettingsTimesyncICS time_sync = 11;
     repeated DeviceSettingsTextAPI text_api = 12;
