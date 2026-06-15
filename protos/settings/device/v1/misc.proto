@@ -4,6 +4,8 @@ package settings.device.v1;
 
 import "nanopb.proto";
 
+import "settings/device/v1/can.proto";
+
 option (nanopb_fileopt).long_names = false;
 option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
@@ -13,16 +15,15 @@ message DeviceSettingsMisc {
     uint32 digital_io_threshold_ticks = 3;
     DeviceSettingsMiscFlexVnetMode flex_mode = 4;
     uint32 flex_termination = 5;
-    repeated uint32 idle_wakeup_network_enables = 6; // network_enables?
-    repeated uint32 iso_msg_termination = 7; // network enables?
-    repeated uint32 iso_parity = 8; // see lin_parity in zynq_sw, move into KLINE/LIN settings?
-    uint32 pc_com_mode = 14;
-    repeated uint32 selectable_network = 15 [ (nanopb).max_count = 2 ];
+    // repeated uint32 idle_wakeup_network_enables = 6; // network_enables?
+    uint32 pc_com_mode = 7;
+    repeated uint32 selectable_network = 8 [ (nanopb).max_count = 2 ];
     repeated uint32 slave_vnet = 16 [ (nanopb).max_count = 2 ];
     repeated uint32 wil1_nwk_metadata_buff_count = 17 [ (nanopb).max_count = 2 ];
     uint32 ecu_id = 18;
     DeviceSettingsMiscNetworkTimeSync network_time_sync = 19;
     uint32 pwr_man_timeout = 20;
+    DeviceSettingsCANSleepId sleep_id = 21;
 }
 
 enum DeviceSettingsMiscFlexVnetMode {

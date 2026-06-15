@@ -57,7 +57,6 @@ message DeviceSettingsCANGroup {
     repeated DeviceSettingsCAN fd = 2;
     repeated DeviceSettingsCAN sw = 3;
     repeated DeviceSettingsCAN lsft = 4;
-    DeviceSettingsCANSleepId sleep_id = 5;
 }
 
 message DeviceSettingsLINGroup {

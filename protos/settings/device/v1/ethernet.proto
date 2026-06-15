@@ -95,18 +95,12 @@ message DeviceSettingsEthernetAutomotive {
 // T1 settings
 message DeviceSettingsEthernetT1 {
     DeviceSettingsEthernetT1Mode mode = 1;
-    DeviceSettingsEthernetT1Polarity polarity = 2;
 }
 
 enum DeviceSettingsEthernetT1Mode {
     DS_T1_MODE_NONE = 0;
     DS_T1_MODE_IEEE = 1;
     DS_T1_MODE_LEGACY = 2;
-}
-
-enum DeviceSettingsEthernetT1Polarity {
-    DS_T1_POLARITY_NORMAL = 0;
-    DS_T1_POLARITY_REVERSED = 1;
 }
 
 // T1S settings
@@ -119,7 +113,7 @@ message DeviceSettingsEthernetT1S {
     uint32 to_timer = 6;
     uint32 local_id_alternate = 7;
     uint32 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
-    bytes multi_id = 9 [(nanopb).max_size = 7];
+    bytes multi_id = 9 [(nanopb).max_size = 7, (nanopb).fixed_length = true];
 }
 
 message DeviceSettingsEthernetT1SFlags {
@@ -134,14 +128,19 @@ message DeviceSettingsEthernetT1SFlags {
 
 // T1L settings
 message DeviceSettingsEthernetT1L {
-    uint32 tx_mode = 1;
+    DeviceSettingsEthernetT1LTxMode tx_mode = 1;
+}
+
+enum DeviceSettingsEthernetT1LTxMode {
+    DS_T1L_TX_MODE_1P0V = 0;
+    DS_T1L_TX_MODE_2P4V = 1;
+    DS_T1L_TX_MODE_1P0V_ABLE_2P4V = 2;
 }
 
 // TAP settings
 message DeviceSettingsEthernetTap {
     DeviceSettingsEthernetTapFlags flags = 1;
     uint32 pair = 2;
-    DeviceSettingsEthernetTapType type = 3;
 }
 
 message DeviceSettingsEthernetTapFlags {
@@ -153,15 +152,6 @@ message DeviceSettingsEthernetTapFlags {
     bool enable_frames_to_host = 7;
     bool show_tx_receipt = 8;
     bool forward_TC10_events = 9;
-}
-
-enum DeviceSettingsEthernetTapType {
-	DS_OPETH_FUNC_TAP = 0;
-	DS_OPETH_FUNC_MEDIACONVERTER = 1;
-	DS_OPETH_FUNC_TAP_LOW_LATENCY = 2;
-	DS_OPETH_FUNC_RAW_MEDIA_CONVERTER = 3;
-	DS_OPETH_FUNC_RAW_MEDIA_CONVERTER2 = 4;
-	DS_OPETH_FUNC_RAW_MEDIA_CONVERTER2_LOW_LATENCY = 5;
 }
 
 // MAC spoofing settings

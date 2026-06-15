@@ -15,14 +15,22 @@ message DeviceSettingsISO9141Keyword2000 {
     uint32 p2_500us = 6;
     uint32 p3_500us = 7;
     uint32 p4_500us = 8;
+    DeviceSettingsISO9141Keyword2000Parity parity = 9;
 }
 
 message DeviceSettingsISO9141Keyword2000Flags {
     bool enable_checksum = 1;
+    bool enable_termination = 2;
 }
 
 message DeviceSettingsISO9141Keyword2000InitStep {
     uint32 time_500us = 1;
     bool k = 2;
     bool l = 3;
+}
+
+enum DeviceSettingsISO9141Keyword2000Parity {
+    DS_ISO9141_KEYWORD2000_PARITY_NONE = 0;
+    DS_ISO9141_KEYWORD2000_PARITY_EVEN = 1;
+    DS_ISO9141_KEYWORD2000_PARITY_ODD = 2;
 }
