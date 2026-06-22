@@ -10,6 +10,7 @@ message DeviceSettingsTextAPI {
     DeviceSettingsTextAPIFlags flags = 1;
     uint32 tx_id = 2;
     uint32 rx_id = 3;
+    // TODO: zynq requires u32 network_enables 
 }
 
 message DeviceSettingsTextAPIFlags {
