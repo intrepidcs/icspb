@@ -1,0 +1,43 @@
+stages:
+  - build
+
+variables:
+  GET_SOURCES_ATTEMPTS: 6
+  GIT_SUBMODULE_STRATEGY: recursive
+  GIT_STRATEGY: "fetch"
+  GIT_CLEAN_FLAGS: -ffdx
+
+nanopb_generator_linux:
+  stage: build
+  tags:
+    - linux-build
+  image: nexus.intrepidcs.net:5000/fw_images/xilinx:2025.2-3
+  before_script:
+    # Fetch Git LFS files
+    - git lfs fetch
+    - git lfs checkout
+    - git clean -xdff
+  script:
+    - |
+      echo "Building nanopb_generator from source..."
+      export PATH="/opt/Xilinx/2025.2/Vitis/tps/lnx64/cmake-3.24.2/bin:$PATH"
+      cmake --version
+      # Install Python dependencies for nanopb
+      echo "Installing Python dependencies for nanopb..."
+      pip3 install protobuf grpcio-tools
+      cd scripts
+      mkdir -p build/Release && cd build
+      cmake .. -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+      cmake --build . --config Release
+      chmod +x Release/nanopb_generator
+      echo "nanopb_generator built successfully"
+      cd ../..
+    # Configure Git with the triggering user's identity
+    - git config user.name "${GITLAB_USER_NAME}"
+    - git config user.email "${GITLAB_USER_EMAIL}"
+    # Commit and push
+    - git add scripts/build/Release/nanopb_generator
+    - git diff --cached --quiet || git commit -m "Update Linux nanopb_generator [skip ci]"
+    - git push origin HEAD:${CI_COMMIT_REF_NAME}
+  needs: []
+  when: manual
