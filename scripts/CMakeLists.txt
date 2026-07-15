@@ -17,6 +17,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
+# Set the output directory before creating targets so it is applied.
+# Single-config generators use the configured build type (e.g. Release), while
+# multi-config generators use the selected build configuration.
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
+
 # Add the executable target from our source file
 add_executable(nanopb_generator nanopb_generator.cpp)
 
@@ -49,6 +54,3 @@ if(APPLE)
         target_link_libraries(nanopb_generator PRIVATE ${LIBCPPFS_LIB})
     endif()
 endif()
-
-# Set the output directory for the executable
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
