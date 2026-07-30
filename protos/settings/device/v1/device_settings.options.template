@@ -1,16 +1,38 @@
-DeviceSettings.a2b max_count:2
-DeviceSettingsCANGroup.classic max_count:32
-DeviceSettingsCANGroup.fd max_count:32
-DeviceSettingsCANGroup.sw max_count:2
-DeviceSettingsCANGroup.lsft max_count:2
-DeviceSettings.ethernet max_count:32
-DeviceSettingsLINGroup.iso9141_kwp max_count:16
-DeviceSettingsLINGroup.lin max_count:16
-DeviceSettingsSerdesGroup.cam max_count:4
-DeviceSettingsSerdesGroup.poc max_count:4
-DeviceSettingsSerdesGroup.gen max_count:4
-DeviceSettings.text_api max_count:4
-DeviceSettings.cmp_stream max_count:10
-DeviceSettings.wbms_gateway max_count:2
-DeviceSettings.spi_port max_count:2
-DeviceSettings.wil_connection max_count:2
+# Example all-in opt-ins (also used when generate runs with no device port merge).
+# Device ports copy the pattern into port/<device>/settings_options/device_settings.options.
+# Build writes device_settings.options from device_settings.options.base + this file (not committed).
+# Opt-ins must set type:FT_DEFAULT (or FT_STATIC); max_count alone does not clear FT_IGNORE.
+DeviceSettings.flags type:FT_DEFAULT
+DeviceSettings.network_enables type:FT_DEFAULT
+DeviceSettings.termination_enables type:FT_DEFAULT
+DeviceSettings.a2b type:FT_DEFAULT max_count:2 fixed_count:true
+DeviceSettings.can type:FT_DEFAULT
+DeviceSettings.disk type:FT_DEFAULT
+DeviceSettings.ethernet type:FT_DEFAULT max_count:32 fixed_count:true
+DeviceSettings.lin type:FT_DEFAULT
+DeviceSettings.linux type:FT_DEFAULT
+DeviceSettings.serdes type:FT_DEFAULT
+DeviceSettings.time_sync type:FT_DEFAULT
+DeviceSettings.text_api type:FT_DEFAULT max_count:4 fixed_count:true
+DeviceSettings.logger type:FT_DEFAULT
+DeviceSettings.gptp type:FT_DEFAULT
+DeviceSettings.reporting type:FT_DEFAULT
+DeviceSettings.cmp_stream type:FT_DEFAULT max_count:10 fixed_count:true
+DeviceSettings.cmp_global type:FT_DEFAULT
+DeviceSettings.msa_override type:FT_DEFAULT
+DeviceSettings.misc type:FT_DEFAULT
+DeviceSettings.wbms_gateway type:FT_DEFAULT max_count:2 fixed_count:true
+DeviceSettings.spi_port type:FT_DEFAULT max_count:2 fixed_count:true
+DeviceSettings.wil_connection type:FT_DEFAULT max_count:2 fixed_count:true
+
+DeviceSettingsCANGroup.classic type:FT_DEFAULT max_count:32 fixed_count:true
+DeviceSettingsCANGroup.fd type:FT_DEFAULT max_count:32 fixed_count:true
+DeviceSettingsCANGroup.sw type:FT_DEFAULT max_count:2 fixed_count:true
+DeviceSettingsCANGroup.lsft type:FT_DEFAULT max_count:2 fixed_count:true
+
+DeviceSettingsLINGroup.lin type:FT_DEFAULT max_count:16 fixed_count:true
+DeviceSettingsLINGroup.iso9141_kwp type:FT_DEFAULT max_count:16 fixed_count:true
+
+DeviceSettingsSerdesGroup.cam type:FT_DEFAULT max_count:4 fixed_count:true
+DeviceSettingsSerdesGroup.poc type:FT_DEFAULT max_count:4 fixed_count:true
+DeviceSettingsSerdesGroup.gen type:FT_DEFAULT max_count:4 fixed_count:true
