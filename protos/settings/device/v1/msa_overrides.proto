@@ -7,5 +7,6 @@ import "nanopb.proto";
 option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
 message DeviceSettingsMSAOverride {
-    bytes transceiver_code = 1 [(nanopb).max_size = 8, (nanopb).fixed_length = true]; 
+    // MSA bytes 3-10 plus byte 36 (transceiver code 2)
+    bytes transceiver_code = 1 [(nanopb).max_size = 9, (nanopb).fixed_length = true]; 
 }
