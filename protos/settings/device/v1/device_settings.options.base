@@ -3,5 +3,6 @@
 # port/.../settings_options/device_settings.options opt-ins. Later lines override earlier ones.
 DeviceSettings.* type:FT_IGNORE
 DeviceSettingsCANGroup.* type:FT_IGNORE
+DeviceSettingsEthernetGroup.* type:FT_IGNORE
 DeviceSettingsLINGroup.* type:FT_IGNORE
 DeviceSettingsSerdesGroup.* type:FT_IGNORE

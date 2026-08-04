@@ -154,14 +154,11 @@ message DeviceSettingsEthernetTap {
 }
 
 message DeviceSettingsEthernetTapFlags {
-    bool enable_switch = 1;
-    bool enable_tx_receipt = 3;
-    bool enable_tap_to_vspy = 4;
-    bool enable_cut_through = 5;
-    bool store_and_forward = 6;
-    bool enable_frames_to_host = 7;
-    bool show_tx_receipt = 8;
-    bool forward_TC10_events = 9;
+    bool enable_cut_through = 1;
+    bool store_and_forward = 2;
+    bool enable_frames_to_host = 3;
+    bool show_tx_receipt = 4;
+    bool forward_TC10_events = 5;
 }
 
 // MAC spoofing settings
@@ -229,4 +226,14 @@ enum DeviceSettingsEthernet88Q5050PortSelect {
     DS_SWITCH_88Q5050_PORT_SELECT_xMII = 2;
     DS_SWITCH_88Q5050_PORT_SELECT_GMII = 3;
     DS_SWITCH_88Q5050_PORT_SELECT_SGMII = 4;
+}
+
+message DeviceSettingsEthernetGlobal {
+    DeviceSettingsEthernetGlobalFlags flags = 1;
+    uint32 tap_to_vspy = 2;
+}
+
+message DeviceSettingsEthernetGlobalFlags {
+    bool enable_switch = 1;
+    bool enable_tx_receipt = 2;
 }

@@ -8,7 +8,7 @@ DeviceSettings.termination_enables type:FT_DEFAULT
 DeviceSettings.a2b type:FT_DEFAULT max_count:2 fixed_count:true
 DeviceSettings.can type:FT_DEFAULT
 DeviceSettings.disk type:FT_DEFAULT
-DeviceSettings.ethernet type:FT_DEFAULT max_count:32 fixed_count:true
+DeviceSettings.ethernet type:FT_DEFAULT
 DeviceSettings.lin type:FT_DEFAULT
 DeviceSettings.linux type:FT_DEFAULT
 DeviceSettings.serdes type:FT_DEFAULT
@@ -29,6 +29,10 @@ DeviceSettingsCANGroup.classic type:FT_DEFAULT max_count:32 fixed_count:true
 DeviceSettingsCANGroup.fd type:FT_DEFAULT max_count:32 fixed_count:true
 DeviceSettingsCANGroup.sw type:FT_DEFAULT max_count:2 fixed_count:true
 DeviceSettingsCANGroup.lsft type:FT_DEFAULT max_count:2 fixed_count:true
+
+DeviceSettingsEthernetGroup.port type:FT_DEFAULT max_count:32 fixed_count:true
+DeviceSettingsEthernetGroup.global type:FT_DEFAULT
+DeviceSettingsEthernetGroup.switch_88q5050 type:FT_DEFAULT
 
 DeviceSettingsLINGroup.lin type:FT_DEFAULT max_count:16 fixed_count:true
 DeviceSettingsLINGroup.iso9141_kwp type:FT_DEFAULT max_count:16 fixed_count:true

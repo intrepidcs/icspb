@@ -34,7 +34,7 @@ message DeviceSettings {
     repeated DeviceSettingsA2B a2b = 4;
     DeviceSettingsCANGroup can = 5;
     DeviceSettingsDisk disk = 6;
-    repeated DeviceSettingsEthernet ethernet = 7;
+    DeviceSettingsEthernetGroup ethernet = 7;
     DeviceSettingsLINGroup lin = 8;
     DeviceSettingsLinux linux_settings = 9;
     DeviceSettingsSerdesGroup serdes = 10;
@@ -50,6 +50,12 @@ message DeviceSettings {
     repeated DeviceSettingsWBMSGateway wbms_gateway = 20;
     repeated DeviceSettingsSPIPort spi_port = 21;
     repeated DeviceSettingsWILConnection wil_connection = 22;
+}
+
+message DeviceSettingsEthernetGroup {
+    repeated DeviceSettingsEthernet port = 1;
+    DeviceSettingsEthernetGlobal global = 2;
+    DeviceSettingsEthernet88Q5050 switch_88q5050 = 3;
 }
 
 message DeviceSettingsCANGroup {
