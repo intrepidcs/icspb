@@ -1,3 +1,0 @@
-settings.device.v1.DeviceSettingsMisc.idle_wakeup_network_enables max_count:3
-settings.device.v1.DeviceSettingsMisc.iso_msg_termination max_count:16
-settings.device.v1.DeviceSettingsMisc.iso_parity max_count:16

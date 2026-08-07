@@ -15,15 +15,14 @@ message DeviceSettingsMisc {
     uint32 digital_io_threshold_ticks = 3;
     DeviceSettingsMiscFlexVnetMode flex_mode = 4;
     uint32 flex_termination = 5;
-    // repeated uint32 idle_wakeup_network_enables = 6; // network_enables?
-    uint32 pc_com_mode = 7;
-    repeated uint32 selectable_network = 8 [ (nanopb).max_count = 2 ];
-    repeated uint32 slave_vnet = 16 [ (nanopb).max_count = 2 ];
-    repeated uint32 wil1_nwk_metadata_buff_count = 17 [ (nanopb).max_count = 2 ];
-    uint32 ecu_id = 18;
-    DeviceSettingsMiscNetworkTimeSync network_time_sync = 19;
-    uint32 pwr_man_timeout = 20;
-    DeviceSettingsCANSleepId sleep_id = 21;
+    uint32 pc_com_mode = 6;
+    repeated uint32 selectable_network = 7 [ (nanopb).max_count = 2 ];
+    repeated uint32 slave_vnet = 8 [ (nanopb).max_count = 2 ];
+    repeated uint32 wil1_nwk_metadata_buff_count = 9 [ (nanopb).max_count = 2 ];
+    uint32 ecu_id = 10;
+    DeviceSettingsMiscNetworkTimeSync network_time_sync = 11;
+    uint32 pwr_man_timeout = 12;
+    DeviceSettingsCANSleepId sleep_id = 13;
 }
 
 enum DeviceSettingsMiscFlexVnetMode {
