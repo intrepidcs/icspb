@@ -9,7 +9,7 @@ option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
 // SERDES camera settings
 message DeviceSettingsSerdesCam {
-	DeviceSettingsSerdesCamCamFlags flags = 1;
+	DeviceSettingsSerdesCamFlags flags = 1;
 	DeviceSettingsSerdesCamMode mode = 2;
 	DeviceSettingsSerdesCamPixelBitPos bit_pos = 3;
 	DeviceSettingsSerdesCamVideoFormat video_format = 4; // bytes per pixel
@@ -18,7 +18,7 @@ message DeviceSettingsSerdesCam {
 	uint32 frame_skip = 7; // skip every nth frame
 }
 
-message DeviceSettingsSerdesCamCamFlags {
+message DeviceSettingsSerdesCamFlags {
     bool enable = 1;
     bool enable_rtsp_stream = 2;
     bool enable_auto_detect_resolution = 3;
@@ -139,7 +139,8 @@ enum DeviceSettingsSerdesCamVideoFormat {
 	DS_SERDESCAM_VIDEO_FORMAT_CSI2_BAYER_GRBG_12LE_PACKED = 88; // 12-bit samples bitpacked into 24-bits little endian
 	// NOTE: new entries must be appended to maintain backwards compatibility
 	// insert new entries before this line
-	DS_SERDESCAM_VIDEO_FORMAT_NONE = -1;
+	// Legacy C SERDESCAM_VIDEO_FORMAT_NONE is -1; map to 255 in migration (protobuf enums are non-negative).
+	DS_SERDESCAM_VIDEO_FORMAT_NONE = 255;
 }
 
 // SERDES power control settings
@@ -174,5 +175,6 @@ enum DeviceSettingsSerdesGenModuleID {
 	DS_SERDESGEN_MOD_ID_GMSL1_4x4 = 3;
 	DS_SERDESGEN_MOD_ID_FPD3_TO_GMSL2_2x2 = 4;
 	// new modules go above this line
-	DS_SERDESGEN_MOD_ID_UNKNOWN = -1;
+	// Legacy C SERDESGEN_MOD_ID_UNKNOWN is -1; map to 255 in migration (protobuf enums are non-negative).
+	DS_SERDESGEN_MOD_ID_UNKNOWN = 255;
 }

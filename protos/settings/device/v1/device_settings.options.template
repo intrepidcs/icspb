@@ -10,7 +10,7 @@ DeviceSettings.can type:FT_DEFAULT
 DeviceSettings.disk type:FT_DEFAULT
 DeviceSettings.ethernet type:FT_DEFAULT
 DeviceSettings.lin type:FT_DEFAULT
-DeviceSettings.linux type:FT_DEFAULT
+DeviceSettings.linux_settings type:FT_DEFAULT
 DeviceSettings.serdes type:FT_DEFAULT
 DeviceSettings.time_sync type:FT_DEFAULT
 DeviceSettings.text_api type:FT_DEFAULT max_count:4 fixed_count:true

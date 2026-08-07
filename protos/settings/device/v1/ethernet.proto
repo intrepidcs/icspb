@@ -27,7 +27,7 @@ message DeviceSettingsEthernetFlags {
     bool config_not_allowed = 2;
     bool enable_macsec = 3;
     bool enable_preemption = 4;
-    bool com_in_use = 6;
+    bool com_in_use = 5;
 }
 
 enum DeviceSettingsEthernetSpeed {
