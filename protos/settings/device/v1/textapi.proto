@@ -3,6 +3,7 @@ syntax = "proto3";
 package settings.device.v1;
 
 import "nanopb.proto";
+import "settings/device/v1/network_enables.proto";
 
 option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
@@ -10,7 +11,7 @@ message DeviceSettingsTextAPI {
     DeviceSettingsTextAPIFlags flags = 1;
     uint32 tx_id = 2;
     uint32 rx_id = 3;
-    // TODO: zynq requires u32 network_enables 
+    DeviceSettingsNetworkEnables network_enables = 4;
 }
 
 message DeviceSettingsTextAPIFlags {
