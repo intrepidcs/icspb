@@ -108,22 +108,22 @@ message DeviceSettingsNetworkEnablesEthernet {
 }
 
 message DeviceSettingsNetworkEnablesAEEthernet {
-    bool AE_01 = 5;
-    bool AE_02 = 6;
-    bool AE_03 = 7;
-    bool AE_04 = 8;
-    bool AE_05 = 9;
-    bool AE_06 = 10;
-    bool AE_07 = 11;
-    bool AE_08 = 12;
-    bool AE_09 = 13;
-    bool AE_10 = 14;
-    bool AE_11 = 15;
-    bool AE_12 = 16;
-    bool AE_13 = 17;
-    bool AE_14 = 18;
-    bool AE_15 = 19;
-    bool AE_16 = 20;
+    bool AE_01 = 1;
+    bool AE_02 = 2;
+    bool AE_03 = 3;
+    bool AE_04 = 4;
+    bool AE_05 = 5;
+    bool AE_06 = 6;
+    bool AE_07 = 7;
+    bool AE_08 = 8;
+    bool AE_09 = 9;
+    bool AE_10 = 10;
+    bool AE_11 = 11;
+    bool AE_12 = 12;
+    bool AE_13 = 13;
+    bool AE_14 = 14;
+    bool AE_15 = 15;
+    bool AE_16 = 16;
 }
 
 message DeviceSettingsNetworkEnablesI2C {

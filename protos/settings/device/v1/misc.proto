@@ -27,7 +27,7 @@ message DeviceSettingsMisc {
 
 enum DeviceSettingsMiscFlexVnetMode {
     DS_FLEX_VNET_MODE_DISABLED = 0;
-    DS_FLEX_VNET_MODE_OONE_SINGLE = 1;
+    DS_FLEX_VNET_MODE_ONE_SINGLE = 1;
     DS_FLEX_VNET_MODE_ONE_DUAL = 2;
     DS_FLEX_VNET_MODE_TWO_SINGLE = 3;
     DS_FLEX_VNET_MODE_COLD_START = 4;

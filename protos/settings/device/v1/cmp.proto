@@ -12,9 +12,9 @@ option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 message DeviceSettingsCMPStream {
     DeviceSettingsCMPStreamFlags flags = 1;
     uint32 eth_module = 2;
-	uint32 stream_id = 3;
-	common.v1.MacAddr dst_mac = 4;
-	DeviceSettingsNetworkEnables network_enables = 5;
+    uint32 stream_id = 3;
+    common.v1.MacAddr dst_mac = 4;
+    DeviceSettingsNetworkEnables network_enables = 5;
 }
 
 message DeviceSettingsCMPStreamFlags {

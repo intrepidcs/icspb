@@ -20,6 +20,7 @@ message DeviceSettingsEthernet {
     DeviceSettingsEthernetTap tap = 9;
     DeviceSettingsEthernetMACSpoofing mac_spoofing = 10;
     DeviceSettingsEthernetMisc misc = 11;
+    DeviceSettingsEthernetVlanCos vlan_cos = 12;
 }
 
 message DeviceSettingsEthernetFlags {
@@ -114,7 +115,6 @@ message DeviceSettingsEthernetT1S {
     uint32 local_id_alternate = 7;
     uint32 multi_id_mask = 8; // Mask representing whether ID at corresponding bit enabled or not
     bytes multi_id = 9 [(nanopb).max_size = 7, (nanopb).fixed_length = true];
-    DeviceSettingsEthernetT1SVlanCos vlan_cos = 10;
 }
 
 message DeviceSettingsEthernetT1SFlags {
@@ -125,15 +125,6 @@ message DeviceSettingsEthernetT1SFlags {
     bool enable_plca_col_det = 5;
     bool enable_csma_fallback = 6;
     bool enable_decoding = 7;
-}
-
-message DeviceSettingsEthernetT1SVlanCos {
-    DeviceSettingsEthernetT1SVlanCosFlags flags = 1;
-    uint32 pcp_thresh = 2; // >= pcp_thresh means high priority (3 bits in legacy)
-}
-
-message DeviceSettingsEthernetT1SVlanCosFlags {
-    bool enable_high_priority = 1;
 }
 
 // T1L settings
@@ -166,7 +157,7 @@ message DeviceSettingsEthernetMACSpoofing {
     DeviceSettingsEthernetMACSpoofingFlags flags = 1;
     common.v1.MacAddr mac_addr_original = 2;
     common.v1.MacAddr mac_addr_target = 3;
-    DeviceSettingsEthernetMACSpoofingMode mac_spoofing_is_dst_or_src = 4;
+    DeviceSettingsEthernetMACSpoofingMode mac_spoofing_mode = 4;
 }
 
 message DeviceSettingsEthernetMACSpoofingFlags {
@@ -210,6 +201,16 @@ message DeviceSettingsEthernetPacketGenerator {
 
 message DeviceSettingsEthernetPacketGeneratorFlags {
     bool enabled = 1;
+}
+
+// VLAN COS settings
+message DeviceSettingsEthernetVlanCos {
+    DeviceSettingsEthernetVlanCosFlags flags = 1;
+    uint32 pcp_thresh = 2; // >= pcp_thresh means high priority (3 bits in legacy)
+}
+
+message DeviceSettingsEthernetVlanCosFlags {
+    bool enable_high_priority = 1;
 }
 
 // Ethernet 88Q5050switch settings
