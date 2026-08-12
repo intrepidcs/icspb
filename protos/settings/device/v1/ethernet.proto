@@ -175,7 +175,6 @@ message DeviceSettingsEthernetMisc {
     DeviceSettingsEthernetComplianceTestMode compliance_test_mode = 1;
     DeviceSettingsEthernetPacketChecker packet_checker = 2;
     DeviceSettingsEthernetPacketGenerator packet_generator = 3;
-    // TODO: zynq requires SFP ID `SfpId`
 }
 
 message DeviceSettingsEthernetComplianceTestMode {
