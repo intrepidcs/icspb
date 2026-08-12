@@ -141,7 +141,7 @@ enum DeviceSettingsEthernetT1LTxMode {
 // TAP settings
 message DeviceSettingsEthernetTap {
     DeviceSettingsEthernetTapFlags flags = 1;
-    uint32 pair = 2;
+    uint32 dest = 2;
 }
 
 message DeviceSettingsEthernetTapFlags {
