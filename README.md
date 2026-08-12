@@ -15,6 +15,17 @@ This repository contains a script `proto_gen.py` that can be used to generate th
 If generate runs with no merged file, `nanopb_generator` builds `.options` from `.base` + `.template` (all-in)
 for unit tests and settings validation.
 
+#### Adding a new DeviceSettings field
+1. **Define the field** in the relevant `.proto` under `protos/settings/device/v1/` (or add a new message and wire it into `device_settings.proto`).
+2. **Pick the field number** — use an unused tag in that message (gaps are fine if you plan to fill them later). Use `reserved` only when retiring a number for good (e.g. after deleting a field that may still appear on the wire), so it cannot be reused accidentally.
+3. **Opt in for all-in / unit-test builds** — add a line to `device_settings.options.template` with `type:FT_DEFAULT` (and `max_count` / `fixed_count` for repeated fields). `max_count` alone does **not** clear `FT_IGNORE`.
+4. **Opt in per device when ready** — add the same style of line as in template to that product’s `port/<device>/settings_options/device_settings.options` (`max_count` / `fixed_count` might be different). Until then, deny-by-default keeps the field out of that device’s generated `DeviceSettings` struct.
+5. **Regenerate** nanopb outputs (device build or bare `nanopb_generator`) and update migration / firmware that consume the new field.
+
+Notes:
+- New **top-level** `DeviceSettings.*` members and fields under deny-listed groups (`DeviceSettingsCANGroup.*`, `DeviceSettingsEthernetGroup.*`, `DeviceSettingsLINGroup.*`, `DeviceSettingsSerdesGroup.*`) need explicit opt-ins in steps 3–4.
+- Fields added inside an already opted-in nested message (for example a new member of `DeviceSettingsEthernet`) appear automatically once that parent is enabled; they do not need a separate `DeviceSettings.*` options line unless you introduce a new group message covered by the deny wildcards.
+
 ### Packing
 The protobuf parser must know how many bytes to process in order to correctly deserialize the message. This is how each protobuf should be packaged
 1. varint encoded byte length of the following header
