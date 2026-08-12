@@ -155,18 +155,30 @@ message DeviceSettingsEthernetTapFlags {
 // MAC spoofing settings
 message DeviceSettingsEthernetMACSpoofing {
     DeviceSettingsEthernetMACSpoofingFlags flags = 1;
-    common.v1.MacAddr mac_addr_original = 2;
-    common.v1.MacAddr mac_addr_target = 3;
-    DeviceSettingsEthernetMACSpoofingMode mac_spoofing_mode = 4;
+    option (nanopb_msgopt).anonymous_oneof = true;
+    oneof type {
+        DeviceSettingsEthernetMACSpoofingSimple simple = 2;
+        DeviceSettingsEthernetMACSpoofingFull full = 3;
+    }
 }
 
 message DeviceSettingsEthernetMACSpoofingFlags {
     bool enable = 1;
 }
 
+message DeviceSettingsEthernetMACSpoofingSimple {
+    common.v1.MacAddr addr = 1;
+}
+
+message DeviceSettingsEthernetMACSpoofingFull {
+    common.v1.MacAddr addr_original = 1;
+    common.v1.MacAddr addr_target = 2;
+    DeviceSettingsEthernetMACSpoofingMode mode = 3;
+}
+
 enum DeviceSettingsEthernetMACSpoofingMode {
-    DS_MAC_SPOOF_DST_ADDR = 0;
-    DS_MAC_SPOOF_SRC_ADDR = 1;
+    DS_MAC_SPOOF_MODE_DST = 0;
+    DS_MAC_SPOOF_MODE_SRC = 1;
 };
 
 
