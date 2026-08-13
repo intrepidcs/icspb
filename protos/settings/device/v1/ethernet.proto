@@ -150,6 +150,7 @@ message DeviceSettingsEthernetTapFlags {
     bool enable_frames_to_host = 3;
     bool show_tx_receipt = 4;
     bool forward_TC10_events = 5;
+    bool send_to_vspy = 6;
 }
 
 // MAC spoofing settings
@@ -242,7 +243,6 @@ enum DeviceSettingsEthernet88Q5050PortSelect {
 
 message DeviceSettingsEthernetGlobal {
     DeviceSettingsEthernetGlobalFlags flags = 1;
-    uint32 tap_to_vspy = 2;
 }
 
 message DeviceSettingsEthernetGlobalFlags {
