@@ -151,6 +151,7 @@ message DeviceSettingsEthernetTapFlags {
     bool show_tx_receipt = 4;
     bool forward_TC10_events = 5;
     bool send_to_vspy = 6;
+    bool enable_tx_receipt = 7;
 }
 
 // MAC spoofing settings
@@ -247,5 +248,4 @@ message DeviceSettingsEthernetGlobal {
 
 message DeviceSettingsEthernetGlobalFlags {
     bool enable_switch = 1;
-    bool enable_tx_receipt = 2;
 }
