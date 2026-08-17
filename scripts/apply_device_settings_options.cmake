@@ -19,23 +19,23 @@ set(_DS_OPTIONS_OUT "${_DS_OPTIONS_DIR}/device_settings.options")
 set(_DS_MERGE_SCRIPT "${NANOPB_PROTOS_DIR}/../scripts/merge_device_settings_options.cmake")
 
 if(NOT EXISTS "${_DS_OPTIONS_BASE}")
-	message(WARNING "device_settings.options.base not found at ${_DS_OPTIONS_BASE}; skipping options merge")
-else()
-	# -D definitions must come before -P; args after -P are script argv, not cache entries.
-	set(_DS_MERGE_ARGS
-		"-DBASE=${_DS_OPTIONS_BASE}"
-		"-DOUT=${_DS_OPTIONS_OUT}"
-	)
-	if(NANOPB_DEVICE_SETTINGS_OPTIONS_PORT)
-		list(APPEND _DS_MERGE_ARGS "-DPORT=${NANOPB_DEVICE_SETTINGS_OPTIONS_PORT}")
-	endif()
-	list(APPEND _DS_MERGE_ARGS -P "${_DS_MERGE_SCRIPT}")
+	message(FATAL_ERROR "device_settings.options.base not found at ${_DS_OPTIONS_BASE}")
+endif()
 
-	execute_process(
-		COMMAND ${CMAKE_COMMAND} ${_DS_MERGE_ARGS}
-		RESULT_VARIABLE _DS_MERGE_RESULT
-	)
-	if(NOT _DS_MERGE_RESULT EQUAL 0)
-		message(FATAL_ERROR "Failed to merge device_settings.options (exit ${_DS_MERGE_RESULT})")
-	endif()
+# -D definitions must come before -P; args after -P are script argv, not cache entries.
+set(_DS_MERGE_ARGS
+	"-DBASE=${_DS_OPTIONS_BASE}"
+	"-DOUT=${_DS_OPTIONS_OUT}"
+)
+if(NANOPB_DEVICE_SETTINGS_OPTIONS_PORT)
+	list(APPEND _DS_MERGE_ARGS "-DPORT=${NANOPB_DEVICE_SETTINGS_OPTIONS_PORT}")
+endif()
+list(APPEND _DS_MERGE_ARGS -P "${_DS_MERGE_SCRIPT}")
+
+execute_process(
+	COMMAND ${CMAKE_COMMAND} ${_DS_MERGE_ARGS}
+	RESULT_VARIABLE _DS_MERGE_RESULT
+)
+if(NOT _DS_MERGE_RESULT EQUAL 0)
+	message(FATAL_ERROR "Failed to merge device_settings.options (exit ${_DS_MERGE_RESULT})")
 endif()
