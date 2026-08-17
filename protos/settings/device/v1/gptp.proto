@@ -17,7 +17,6 @@ message DeviceSettingsGPTP {
     DeviceSettingsGPTPAutomotive automotive = 6;
     // Ports enabled when acting as gPTP master over multiple ports (AE_*/ETH_*).
     DeviceSettingsNetworkEnables multi_ports_enabled_for_master = 7;
-    DeviceSettingsGPTPDriverVersion driver_version = 8;
 }
 
 message DeviceSettingsGPTPFlags {
@@ -50,10 +49,4 @@ message DeviceSettingsGPTPAutomotive {
     int32 pdelay_req_interval_log2ms = 1;
     int32 sync_interval_log2ms = 2;
     DeviceSettingsGPTPRole role = 3;
-}
-
-message DeviceSettingsGPTPDriverVersion {
-    uint32 header = 1; // 0xDA
-    uint32 major = 2;
-    uint32 minor = 3;
 }
