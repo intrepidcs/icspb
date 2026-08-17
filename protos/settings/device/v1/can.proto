@@ -22,7 +22,11 @@ message DeviceSettingsCAN {
     uint32 inner_framedelay_25us = 12; // 0 - 375us, 25us resolution
     bool disable_retransmission = 13;
     uint32 tdc = 14;
-    DeviceSettingsSWCANAutoswitchMode auto_switch_mode = 15;
+    DeviceSettingsCANSW sw = 15;
+}
+
+message DeviceSettingsCANSW {
+    DeviceSettingsSWCANAutoswitchMode auto_switch_mode = 1;
 }
 
 enum DeviceSettingsCANMode {
