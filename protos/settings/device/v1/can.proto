@@ -85,7 +85,7 @@ enum DeviceSettingsSWCANAutoswitchMode {
     DS_SWCAN_AUTOSWITCH_NO_RESISTOR = 1;
     DS_SWCAN_AUTOSWITCH_WITH_RESISTOR = 2;
     DS_SWCAN_AUTOSWITCH_DISABLED_RESISTOR_ENABLED = 3;
-};
+}
 
 message DeviceSettingsCANSleepId {
     DeviceSettingsCANSleepFlags flags = 1;

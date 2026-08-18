@@ -181,7 +181,7 @@ message DeviceSettingsEthernetMACSpoofingFull {
 enum DeviceSettingsEthernetMACSpoofingMode {
     DS_MAC_SPOOF_MODE_DST = 0;
     DS_MAC_SPOOF_MODE_SRC = 1;
-};
+}
 
 
 // Ethernet Miscellaneous settings
