@@ -21,6 +21,8 @@ message DeviceSettingsEthernet {
     DeviceSettingsEthernetMACSpoofing mac_spoofing = 10;
     DeviceSettingsEthernetMisc misc = 11;
     DeviceSettingsEthernetVlanCos vlan_cos = 12;
+    // system/serdes side (e.g. SGMII) auto-negotiation enable; 'an' (5) is the line side
+    bool system_an = 13;
 }
 
 message DeviceSettingsEthernetFlags {
