@@ -1,6 +1,7 @@
 # Deny-by-default for DeviceSettings and nested groups.
 # device_settings.options is generated at build time (not committed): this file + optional
 # port/.../settings_options/device_settings.options opt-ins. Later lines override earlier ones.
+# If no port file is given, this deny-all file is used as-is (template is not auto-applied).
 DeviceSettings.* type:FT_IGNORE
 DeviceSettingsCANGroup.* type:FT_IGNORE
 DeviceSettingsEthernetGroup.* type:FT_IGNORE

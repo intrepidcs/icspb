@@ -21,9 +21,10 @@ message DeviceSettingsFlags {
     bool enable_hw_com_latency_test = 12;
     bool enable_hw_frame_packer = 13;
     bool enable_iso_tester_pullup = 14;
-    bool enable_misc_io_analog = 15;
+    // Element i is bit i of legacy misc_io_analog_enable (bits 0..3).
+    repeated bool enable_misc_io_analog = 15 [(nanopb).max_count = 4, (nanopb).fixed_count = true];
     bool enable_network_on_boot = 16;
     bool enable_perf = 17;
-    bool enable_pwr_man = 18;
-    bool enable_digital_io_threshold = 19;
+    bool enable_digital_io_threshold = 18;
+    bool enable_hw_frame_packer_stream = 19;
 }

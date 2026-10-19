@@ -1,6 +1,6 @@
-# Example all-in opt-ins (also used when generate runs with no device port merge).
-# Device ports copy the pattern into port/<device>/settings_options/device_settings.options.
-# Build writes device_settings.options from device_settings.options.base + this file (not committed).
+# Example all-in opt-ins. Not applied unless a build passes this file as -DPORT
+# or -DTEMPLATE (unit tests do). Device ports copy the pattern into
+# port/<device>/settings_options/device_settings.options.
 # Opt-ins must set type:FT_DEFAULT (or FT_STATIC); max_count alone does not clear FT_IGNORE.
 DeviceSettings.flags type:FT_DEFAULT
 DeviceSettings.network_enables type:FT_DEFAULT
@@ -13,7 +13,7 @@ DeviceSettings.lin type:FT_DEFAULT
 DeviceSettings.linux_settings type:FT_DEFAULT
 DeviceSettings.serdes type:FT_DEFAULT
 DeviceSettings.time_sync type:FT_DEFAULT
-DeviceSettings.text_api type:FT_DEFAULT max_count:4 fixed_count:true
+DeviceSettings.text_api type:FT_DEFAULT
 DeviceSettings.logger type:FT_DEFAULT
 DeviceSettings.gptp type:FT_DEFAULT
 DeviceSettings.reporting type:FT_DEFAULT

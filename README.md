@@ -10,10 +10,14 @@ This repository contains a script `proto_gen.py` that can be used to generate th
 
 ### DeviceSettings options (deny-by-default)
 `protos/settings/device/v1/device_settings.options.base` ignores all `DeviceSettings` / nested-group fields.
-`device_settings.options` is not committed; device builds create it by concatenating `.base` with
-`port/<device>/settings_options/device_settings.options` opt-ins (see `scripts/merge_device_settings_options.cmake`).
-If generate runs with no merged file, `nanopb_generator` builds `.options` from `.base` + `.template` (all-in)
-for unit tests and settings validation.
+`device_settings.options` is not committed. `scripts/merge_device_settings_options.cmake` writes it from `.base`
+plus an explicit opt-in: `-DPORT=` for `port/<device>/settings_options/device_settings.options`, or
+`-DTEMPLATE=` for `device_settings.options.template`. Neither path is implied.
+With no `-DPORT` and no `-DTEMPLATE`, the merge writes deny-all `.base` only, so a device that forgot its
+options file fails at compile instead of enabling every field.
+Unit tests pass the all-in template as `-DPORT` (or `-DTEMPLATE`) on purpose.
+`scripts/apply_device_settings_options.cmake` does the same when `NANOPB_DEVICE_SETTINGS_OPTIONS_PORT` is set,
+and leaves the merge deny-all when that variable is unset.
 
 #### Adding a new DeviceSettings field
 1. **Define the field** in the relevant `.proto` under `protos/settings/device/v1/` (or add a new message and wire it into `device_settings.proto`).

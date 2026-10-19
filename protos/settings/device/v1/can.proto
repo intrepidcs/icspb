@@ -29,12 +29,10 @@ message DeviceSettingsCANSW {
     DeviceSettingsSWCANAutoswitchMode auto_switch_mode = 1;
 }
 
+// Firmware only stores NORMAL and LISTEN_ONLY. Other legacy Mode values migrate to NORMAL.
 enum DeviceSettingsCANMode {
     DS_CAN_MODE_NORMAL = 0;
-    DS_CAN_MODE_ICS_DISABLE = 1;
-    DS_CAN_MODE_LOOPBACK = 2;
-    DS_CAN_MODE_LISTEN_ONLY = 3;
-    DS_CAN_MODE_LISTEN_ALL = 4;
+    DS_CAN_MODE_LISTEN_ONLY = 1;
 }
 
 enum DeviceSettingsCANFDMode {

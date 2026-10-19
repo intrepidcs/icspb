@@ -8,6 +8,8 @@
 # Always rebuilds protos/settings/device/v1/device_settings.options from .base
 # so repeated configures never stack opt-ins on a previously merged file.
 # The .options file is a build artifact and is not kept in source control.
+# If NANOPB_DEVICE_SETTINGS_OPTIONS_PORT is unset, the merge is deny-all .base
+# only (the all-in template is not applied).
 
 if(NOT NANOPB_PROTOS_DIR)
 	message(FATAL_ERROR "apply_device_settings_options.cmake requires NANOPB_PROTOS_DIR")

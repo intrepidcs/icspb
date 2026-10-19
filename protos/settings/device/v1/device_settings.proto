@@ -39,7 +39,7 @@ message DeviceSettings {
     DeviceSettingsLinux linux_settings = 9;
     DeviceSettingsSerdesGroup serdes = 10;
     DeviceSettingsTimesyncICS time_sync = 11;
-    repeated DeviceSettingsTextAPI text_api = 12;
+    DeviceSettingsTextAPI text_api = 12;
     DeviceSettingsLogger logger = 13;
     DeviceSettingsGPTP gptp = 14;
     DeviceSettingsReporting reporting = 15;

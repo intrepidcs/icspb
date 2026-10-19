@@ -5,6 +5,7 @@ package settings.device.v1;
 import "nanopb.proto";
 
 import "settings/device/v1/can.proto";
+import "settings/common/v1/types.proto";
 
 option (nanopb_fileopt).long_names = false;
 option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
@@ -23,6 +24,24 @@ message DeviceSettingsMisc {
     DeviceSettingsMiscNetworkTimeSync network_time_sync = 11;
     uint32 pwr_man_timeout = 12;
     DeviceSettingsCANSleepId sleep_id = 13;
+    // Numeric values match sleepMode_t in pwrman.h.
+    DeviceSettingsMiscPwrManMode pwr_man_mode = 14;
+    common.v1.MacAddr hw_frame_packer_stream_dest_mac = 15;
+}
+
+enum DeviceSettingsMiscPwrManMode {
+    option allow_alias = true;
+    DS_PWR_MAN_MODE_OFF = 0;
+    DS_PWR_MAN_MODE_RUN = 0;
+    DS_PWR_MAN_MODE_SLEEP = 1;
+    DS_PWR_MAN_MODE_INSTANT_WAKEUP = 2;
+    DS_PWR_MAN_MODE_COMATOSE = 3;
+    DS_PWR_MAN_MODE_DOZE = 4;
+    DS_PWR_MAN_MODE_DOZE_INSTANT = 5;
+    DS_PWR_MAN_MODE_SNOOZE = 6;
+    DS_PWR_MAN_MODE_SNOOZE_INSTANT = 7;
+    DS_PWR_MAN_MODE_EOL_SLEEP_NOW = 0xA5;
+    DS_PWR_MAN_MODE_EOL_COMATOSE_NOW = 0xB5;
 }
 
 enum DeviceSettingsMiscFlexVnetMode {

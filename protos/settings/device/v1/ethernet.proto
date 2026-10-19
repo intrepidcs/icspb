@@ -16,7 +16,7 @@ message DeviceSettingsEthernet {
     bool an = 5;
     DeviceSettingsEthernetSystemSpeed system_speed = 6;
     DeviceSettingsEthernetIP ip = 7;
-    DeviceSettingsEthernetAutomotive ae = 8;
+    DeviceSettingsEthernetPhy phy = 8;
     DeviceSettingsEthernetTap tap = 9;
     DeviceSettingsEthernetMACSpoofing mac_spoofing = 10;
     DeviceSettingsEthernetMisc misc = 11;
@@ -84,15 +84,12 @@ message DeviceSettingsEthernetIPFlags {
     bool enable_static_port_for_tcp_comm = 4;
 }
 
-// Automotive Ethernet settings
-message DeviceSettingsEthernetAutomotive {
-    // generates anonymous C union
-    option (nanopb_msgopt).anonymous_oneof = true;
-    oneof standard {
-        DeviceSettingsEthernetT1 t1 = 1;
-        DeviceSettingsEthernetT1S t1s = 2;
-        DeviceSettingsEthernetT1L t1l = 3;
-    }
+// PHY-standard settings. A port may carry more than one profile, so an SFP cage
+// can keep T1, T1S, and T1L across module swaps.
+message DeviceSettingsEthernetPhy {
+    DeviceSettingsEthernetT1 t1 = 1;
+    DeviceSettingsEthernetT1S t1s = 2;
+    DeviceSettingsEthernetT1L t1l = 3;
 }
 
 // T1 settings

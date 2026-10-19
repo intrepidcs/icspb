@@ -3,15 +3,19 @@ syntax = "proto3";
 package settings.device.v1;
 
 import "nanopb.proto";
-import "settings/device/v1/network_enables.proto";
+import "commands/network/v1/networks.proto";
 
 option (nanopb_fileopt).mangle_names = M_STRIP_PACKAGE;
 
 message DeviceSettingsTextAPI {
+    repeated DeviceSettingsTextAPISlot slot = 1 [ (nanopb).max_count = 4, (nanopb).fixed_count = true ];
+    optional commands.network.v1.NetworkId network_id = 2;
+}
+
+message DeviceSettingsTextAPISlot {
     DeviceSettingsTextAPIFlags flags = 1;
     uint32 tx_id = 2;
     uint32 rx_id = 3;
-    DeviceSettingsNetworkEnables network_enables = 4;
 }
 
 message DeviceSettingsTextAPIFlags {
