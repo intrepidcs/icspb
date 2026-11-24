@@ -174,6 +174,15 @@ endif()
 file(TO_CMAKE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/protos PROTO_IN_DIR)
 file(TO_CMAKE_PATH ${CMAKE_CURRENT_BINARY_DIR}/protos PROTO_OUT_DIR)
 
+# Create output directories for protoc (protoc doesn't create parent directories)
+file(MAKE_DIRECTORY
+	"${PROTO_OUT_DIR}/commands/generic/v1"
+	"${PROTO_OUT_DIR}/commands/network/v1"
+	"${PROTO_OUT_DIR}/common/v1"
+	"${PROTO_OUT_DIR}/settings/common/v1"
+	"${PROTO_OUT_DIR}/settings/manufacturing/v1"
+)
+
 add_library(icspb OBJECT
 	"${PROTO_IN_DIR}/commands/generic/v1/client_id.proto"
 	"${PROTO_IN_DIR}/commands/network/v1/mutex.proto"
